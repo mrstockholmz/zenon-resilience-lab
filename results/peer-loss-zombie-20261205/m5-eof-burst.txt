@@ -1,0 +1,25 @@
+t=2026-12-02T13:13:03+0100 lvl=info msg="message handling failed" module=handler peer-id=2155ec9ee0559317 reason=EOF
+t=2026-12-02T13:13:26+0100 lvl=info msg="message handling failed" module=handler peer-id=88e399fcc499082e reason="write tcp 192.168.178.76:54828->135.125.200.24
+t=2026-12-02T15:11:10+0100 lvl=info msg="message handling failed" module=handler peer-id=20c09d206338a4a8 reason=EOF
+t=2026-12-02T22:35:11+0100 lvl=info msg="message handling failed" module=handler peer-id=ae5c7be0bc508861 reason=EOF
+t=2026-12-02T22:35:46+0100 lvl=info msg="message handling failed" module=handler peer-id=e1da7a6f7a8bc29e reason=EOF
+t=2026-12-02T22:35:48+0100 lvl=info msg="message handling failed" module=handler peer-id=dedfa46229d07baf reason="write tcp 192.168.178.76:53400->159.223.159.27
+t=2026-12-02T22:49:35+0100 lvl=info msg="message handling failed" module=handler peer-id=895a7ad858af86a0 reason=EOF
+t=2026-12-02T22:50:06+0100 lvl=info msg="message handling failed" module=handler peer-id=895a7ad858af86a0 reason="shutting down"
+t=2026-12-02T23:17:14+0100 lvl=info msg="message handling failed" module=handler peer-id=582b1a5e6c053a06 reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=f2bf1c5149b15aa4 reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=f739f20e87e471dc reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=0c5213f89c748aab reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=9e95458b76d67709 reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=4ea871f80bb25e9f reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=39bc96ad0ba04438 reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=a0cd4a6f5dc207a0 reason=EOF
+t=2026-12-03T03:35:10+0100 lvl=info msg="message handling failed" module=handler peer-id=db3de09472c37eb7 reason=EOF
+t=2026-12-03T03:35:11+0100 lvl=info msg="message handling failed" module=handler peer-id=916aa48165071bf1 reason=EOF
+t=2026-12-03T03:35:11+0100 lvl=info msg="message handling failed" module=handler peer-id=af460f3e95897b6b reason=EOF
+t=2026-12-03T03:35:11+0100 lvl=info msg="message handling failed" module=handler peer-id=cc5527585009331a reason=EOF
+t=2026-12-03T03:35:12+0100 lvl=info msg="message handling failed" module=handler peer-id=92451a301b1df0d2 reason=EOF
+t=2026-12-03T03:35:12+0100 lvl=info msg="message handling failed" module=handler peer-id=5b4c84279d2dce6e reason=EOF
+t=2026-12-03T03:35:13+0100 lvl=info msg="message handling failed" module=handler peer-id=240dba19f48da7f9 reason=EOF
+t=2026-12-03T03:35:17+0100 lvl=info msg="message handling failed" module=handler peer-id=0316e6152bed5773 reason=EOF
+t=2026-12-03T03:35:18+0100 lvl=info msg="message handling failed" module=handler peer-id=e3d3cf3f7b4f4dcc reason=EOF

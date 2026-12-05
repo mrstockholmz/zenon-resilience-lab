@@ -1,0 +1,5 @@
+AF_PACKET capture, all interfaces, 2026-12-05 ~11:44 UTC, 70 s window.
+Filter: UDP sport/dport 36995 or 38995; outbound TCP SYN to dport 35995.
+Result: {'udp36995': 0, 'udp38995': 0, 'tcp_syn_out': 0}
+Positive control (same sniffer, second run): packet to 127.0.0.1:38995 seen OUT+IN.
+Conclusion: both frozen nodes emitted zero discovery UDP and zero TCP dials.

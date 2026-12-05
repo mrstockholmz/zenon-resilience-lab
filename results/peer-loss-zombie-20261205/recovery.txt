@@ -1,0 +1,7 @@
+recovery 2026-12-05T11:53:32Z
+znn-m5 pid=937227 tcp-conns=16
+znn-l6-m2 pid=937367 tcp-conns=16
+port 38997 {"jsonrpc":"2.0","id":1,"result":{"state":2,"currentHeight":14783852,"targetHeight":14783845}}
+
+port 36997 {"jsonrpc":"2.0","id":1,"result":{"state":1,"currentHeight":14776954,"targetHeight":14783849}}
+

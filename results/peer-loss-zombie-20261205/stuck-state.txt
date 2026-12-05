@@ -1,0 +1,18 @@
+# stuck-state capture 2026-12-05T11:39:53Z
+## RPC both nodes
+--- port 36997 syncInfo
+{"jsonrpc":"2.0","id":1,"result":{"state":3,"currentHeight":14770242,"targetHeight":0}}
+
+--- port 36997 frontier
+{"jsonrpc":"2.0","id":1,"result":{"version":1,"chainIdentifier":1,"hash":"e5156f21e1030587aa121fbfa34fc799d77804fe02a87b471c1b69f30c97776e","previousHash":"71aee20e960be7753321edddffc67cdff5d367ae325d35af947df5ad66a8b8dc","height":14770242,"timestamp":1796265280,"data":"","content":[],"changesHash":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","publicKey":"GsNp1QrdOj68+Fam0IAt
+--- port 38997 syncInfo
+{"jsonrpc":"2.0","id":1,"result":{"state":3,"currentHeight":14770242,"targetHeight":0}}
+
+--- port 38997 frontier
+{"jsonrpc":"2.0","id":1,"result":{"version":1,"chainIdentifier":1,"hash":"e5156f21e1030587aa121fbfa34fc799d77804fe02a87b471c1b69f30c97776e","previousHash":"71aee20e960be7753321edddffc67cdff5d367ae325d35af947df5ad66a8b8dc","height":14770242,"timestamp":1796265280,"data":"","content":[],"changesHash":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","publicKey":"GsNp1QrdOj68+Fam0IAt
+## mainnet reference
+{"jsonrpc":"2.0","id":1,"result":{"version":1,"chainIdentifier":1,"hash":"1b201f8b0b41a5cf7a56f3cb0a698b0223b9512d294bc76bf0d334ee6ac50b3b","previousHash":"714525bdd3af7a3b839fb74c6a0e853f7e1f8ffcb3d2eb33b41482352fba8486","height":14783796,"timestamp":1796470790,"data":"","content":[],"changesHash":
+## p2p connection counts
+port 36995 established: 0
+port 38995 established: 0
+port 35995 established: 16
