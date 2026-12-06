@@ -1,0 +1,30 @@
+PASS spork-gating-active — spork "offchain-execution" active; domain 1 live
+NOT TESTED deposit-while-spork-off — deactivating the spork needs a pillar-signed spork tx on this shared devnet and would halt the executor; the negative side is covered by the branch unit test RejectedBeforeSpork (mutation-verified 2026-11-06)
+PASS fee-accounting-totals — burned=0 credited=0 collected=0 rewards=0
+PASS custody-conservation — deposited=0 released=0 reserve=0
+PASS deposit-plasma-limit — rejected at pool: forbidden parameter
+PASS calll2-payload-limit — rejected at pool: forbidden parameter
+Published account-block: hash=5344d8b4544d718e2c5aec144461ab04582f307b9c7dd8052ce801d57e4d6600
+Published account-block: hash=353c77e642fe451ecc4ca38a6d1b561a3183f2a73a9c4c4df485c97c11232f55
+ok deploy chunk 0 held
+Published account-block: hash=ed69f23f5a8c9dbd21fe463e520bd960ea43fe0d42cc18f28de2db5d723a8ab7
+ok vault-testhook deployed as 4dbe92ecf9f3a3a71d87f561a9f11cfe6b6ba0467d8103d004af0d258150a0e4 (code hash 41c9278ed7f6…)
+Published account-block: hash=9e2bcfdba00f14ccf217951b2b269703d2f45bc944494088e74c5d7a1ab75510
+Published account-block: hash=c98ce6ddd9bb654094abdaa01d12eeec45b72da90ef7dcdb2e863364d1b3ef52
+ok deposit held: c98ce6ddd9bb654094abdaa01d12eeec45b72da90ef7dcdb2e863364d1b3ef52
+Published account-block: hash=ee207e0285a984874b0f9231c21bb561ae43048691105b8bd1908fff78296da9
+ok withdrawal in flight: outbox 1636921647869704a88d495c22f8dcae4b338690075a06de203452c9400a96d1 in batch 5
+Published account-block: hash=15b5dd53b1e20fdb03880c8bf7c5e041b4c2757537418f4586fdaad675287581
+PASS withdrawal-early-relay — rejected: block landed, embedded receive failed
+ok batch 5 finalized
+Published account-block: hash=11ff09cd24dcf945263402719c201e015e0b80a558e6f76365cefe9876e43875
+Published account-block: hash=ab757d0eb585972bc8cecae30034eda4c207c280d65a4a169c2f2183529772bc
+PASS double-withdrawal — first relay 11ff09cd24dcf945263402719c201e015e0b80a558e6f76365cefe9876e43875 accepted; second relay rejected: block landed, embedded receive failed
+Published account-block: hash=3f039a182df875b0dc41b66dcfce76cd57ca0566bec505826ccb55ac6ca64ab3
+Published account-block: hash=79b444b95de3954525856f9e96f2ae943e70e0b609f158fe1af081e993da9b8c
+NOT TESTED release-rate-limit — second release landed in momentum 154, first in 152; the 1-momentum window had passed (unit tests cover the guard)
+Published account-block: hash=33748848f00228211a012b367ff4402f1195e9f6b363a9fe4ca53cbce3a83684
+PASS batch-replay-executor — replayed batch 5; rejected: block landed, embedded receive failed; batch count unchanged at 6
+PASS batch-replay-nonexecutor — replayed batch 5 from z1qpeet8dcjg0m6x6m3tg437wnc42aa2nez2fzth; rejected at pool: address cannot call this method
+ok conservation held at the end
+SUMMARY pass=9 fail=0 notTested=2 total=11
