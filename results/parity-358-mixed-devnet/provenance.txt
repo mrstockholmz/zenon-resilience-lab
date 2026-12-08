@@ -1,0 +1,11 @@
+=== binaries ===
+f76d97ac9869f9882c7ef5abd914edda22564046e45db5e62d23f9e89d2f7a5b  /home/mrstockholmez/pr359-review/build/znnd-parity
+47548c4417d942b9f1376e8c29a475dbf7ed4c6339c85a0a27abb78b0d0c7033  /home/mrstockholmez/pr168-review/build/znnd-parity
+=== sources ===
+go-zenon: f8486f6719649806a6ba341c9bd52a91d61fbe4a (fix(common,vm): address PR #359 review findings (ticker clam)
+go-zenon-v1: a730351f026746f331d88ae6c9b46b5d93d4e6f1 (fix(vm): address PR #168 review findings (pre-write AddRewar)
+go-zenon binary toolchain: go1.27.4 (go.mod pinned)
+go-zenon-v1 binary toolchain: go1.26.0 (go.mod pinned)
+(go version -m verified on both binaries)
+=== genesis ===
+48d4d8638423ba08e8f2b5ee30be30169fe641f61c690bf29c215ca68a4933d5  genesis.json

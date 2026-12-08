@@ -1,0 +1,69 @@
+{
+ "nodes": [
+  "gz1",
+  "gz3",
+  "v1a",
+  "v1obs"
+ ],
+ "heights_seen": [
+  1,
+  164
+ ],
+ "heights_compared_all4": 164,
+ "incomplete_heights": [],
+ "mismatches": [],
+ "blocks_total": 118,
+ "post_spork_h31plus_compared": 134,
+ "post_spork_producers": {
+  "z1qq9n7fpaqd8lpcljandzmx4xtku9w4ftwyg0mq": 45,
+  "z1qz9zr5c7a0p8qljvrwt2cy5j99w98c5myrn2un": 45,
+  "z1qzedcjmds6cwuqu7wkrvl0dadwwauzaana6g8e": 44
+ },
+ "price_window_h28_36": [
+  [
+   28,
+   0,
+   0
+  ],
+  [
+   29,
+   0,
+   0
+  ],
+  [
+   30,
+   0,
+   0
+  ],
+  [
+   31,
+   1000,
+   1000
+  ],
+  [
+   32,
+   1000,
+   1000
+  ],
+  [
+   33,
+   1000,
+   1000
+  ],
+  [
+   34,
+   1000,
+   1000
+  ],
+  [
+   35,
+   1000,
+   1000
+  ],
+  [
+   36,
+   1000,
+   1000
+  ]
+ ]
+}

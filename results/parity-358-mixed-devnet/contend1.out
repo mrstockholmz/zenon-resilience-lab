@@ -1,0 +1,227 @@
+contend setup: funding 3 accounts...
+  funding account 2 (z1qzmzssx28dc0fmvlca05hyxk2kgkgu7n0cj8pl)...
+fund [2] z1qzmzssx28dc0fmvlca05hyxk2kgkgu7n0cj8pl: 100 ZNN height=32 included=true latency=1.239898ms momentum=111
+contend setup: waiting for funding inclusion (height 113)...
+contend setup: receiving funded blocks...
+  account 2: received 1 blocks
+  account 3: received 29 blocks
+contend setup: fusing QSR for plasma gradient...
+  fusing 10 QSR for account 1...
+fusefor [1] z1qq6eg8n43g032hanpsfp02qcdmv7zfj3y2lt5d: 10 QSR height=62 included=true latency=1.630122ms momentum=114 target_plasma=42000000
+  fusing 20 QSR for account 2...
+fusefor [2] z1qzmzssx28dc0fmvlca05hyxk2kgkgu7n0cj8pl: 20 QSR height=63 included=true latency=875.488µs momentum=114 target_plasma=0
+  fusing 30 QSR for account 3...
+fusefor [3] z1qp3yph55qgresyytz83anynr2f4z39x2z3ej3e: 30 QSR height=64 included=true latency=1.201967ms momentum=114 target_plasma=9726972
+contend setup: waiting for fusion inclusion (height 116)...
+  account 1: plasma=42021000
+  account 2: plasma=42000
+  account 3: plasma=10563000
+contend: starting contention phase (3 accounts x 4 txs each)...
+contend: waiting 15s for final inclusions...
+contend: analyzing momentum contents (116 to 119)...
+{
+  "workload": "contend",
+  "plasma_regime": "dynamic",
+  "attempted": 12,
+  "submitted": 10,
+  "included": 10,
+  "rejected": 2,
+  "unresolved": 0,
+  "pow_count": 0,
+  "total_pow_ms": 0,
+  "latencies_ms": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "p50_ms": 0,
+  "p90_ms": 0,
+  "p99_ms": 0,
+  "start_momentum": 116,
+  "end_momentum": 119,
+  "duration_sec": 31.950310599,
+  "generator_cpu_sec": 17.310000000000002,
+  "results": [
+    {
+      "idx": 100000,
+      "block_height": 2,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 200000,
+      "block_height": 2,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 300000,
+      "block_height": 65,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 200001,
+      "block_height": 3,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 300001,
+      "block_height": 66,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 100001,
+      "block_height": 3,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 300002,
+      "block_height": 67,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 100002,
+      "block_height": 4,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 100003,
+      "block_height": 5,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 300003,
+      "block_height": 68,
+      "submit_momentum": 116,
+      "pow_ms": 0,
+      "included": true,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0
+    },
+    {
+      "idx": 200002,
+      "block_height": 4,
+      "submit_momentum": 117,
+      "pow_ms": 16928,
+      "included": false,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0,
+      "error": "acct2: rpc ledger.publishRawTransaction error: insufficient balance for transfer"
+    },
+    {
+      "idx": 200003,
+      "block_height": 4,
+      "submit_momentum": 117,
+      "pow_ms": 0,
+      "included": false,
+      "latency_ms": 0,
+      "included_momentum": 0,
+      "plasma_after": 0,
+      "error": "acct2: rpc ledger.publishRawTransaction error: insufficient balance for transfer"
+    }
+  ],
+  "account_breakdowns": [
+    {
+      "account_index": 1,
+      "address": "z1qq6eg8n43g032hanpsfp02qcdmv7zfj3y2lt5d",
+      "fused_qsr": 10,
+      "plasma_available": 42021000,
+      "attempted": 4,
+      "submitted": 4,
+      "included": 4,
+      "rejected": 0,
+      "unresolved": 0,
+      "p50_ms": 0,
+      "p90_ms": 0
+    },
+    {
+      "account_index": 2,
+      "address": "z1qzmzssx28dc0fmvlca05hyxk2kgkgu7n0cj8pl",
+      "fused_qsr": 20,
+      "plasma_available": 42000,
+      "attempted": 4,
+      "submitted": 2,
+      "included": 2,
+      "rejected": 2,
+      "unresolved": 0,
+      "p50_ms": 0,
+      "p90_ms": 0
+    },
+    {
+      "account_index": 3,
+      "address": "z1qp3yph55qgresyytz83anynr2f4z39x2z3ej3e",
+      "fused_qsr": 30,
+      "plasma_available": 10563000,
+      "attempted": 4,
+      "submitted": 4,
+      "included": 4,
+      "rejected": 0,
+      "unresolved": 0,
+      "p50_ms": 0,
+      "p90_ms": 0
+    }
+  ],
+  "momentum_contents": [
+    {
+      "momentum_height": 117,
+      "accounts": {
+        "1": 4,
+        "2": 2,
+        "3": 4
+      }
+    }
+  ],
+  "total_momentum_txs": 10
+}
