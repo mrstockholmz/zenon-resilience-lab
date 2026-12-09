@@ -1,0 +1,117 @@
+commit  f8486f6719649806a6ba341c9bd52a91d61fbe4a
+bend    bend 2.0.40  image sha256:21469069d133d3fdc7d3832817b5e8e9715c31695b07636689718db615eb7bac
+laws    20 in ledger/LAWS.bend
+laws    33 in escrow/LAWS.bend
+
+== 1. proofs
+ledger: ALL PROOFS CHECK
+Use --verdict for mathematical validity.
+escrow: ALL PROOFS CHECK
+Use --verdict for mathematical validity.
+
+== 2. verdict
+ledger: ALL PROOFS CHECK
+escrow: ALL PROOFS CHECK
+
+== 3. mutants
+caught   ledger/no-balance-check: a send above the balance is accepted; a law is false at its witness; first proof to break: take_go
+caught   ledger/no-debit: a send leaves the sender's balance as it was; a law is false at its witness; first proof to break: take_go
+caught   ledger/no-received-check: a send can be received again by the same account; a law is false at its witness; first proof to break: recv_c3
+caught   ledger/no-received-mark: a receive leaves no mark; a law is false at its witness; first proof to break: recv_c3
+caught   ledger/no-recipient-rule: any account may receive a send; a law is false at its witness; first proof to break: recv_c2
+caught   ledger/double-credit: a receive credits twice the amount; a law is false at its witness; first proof to break: rcv_take
+caught   ledger/credit-wrong-account: a receive credits another account than the receiver; a law is false at its witness; first proof to break: rcv_take
+caught   ledger/debit-wrong-account: a send is taken from the addressee, not from the sender; a law is false at its witness; first proof to break: snd
+caught   ledger/send-to-wrong-account: a send is recorded as addressed to its sender; a law is false at its witness; first proof to break: Laws.without_recipient_rule_value_appears
+caught   ledger/receive-unconfirmed: a send no momentum has confirmed can be received; a law is false at its witness; first proof to break: recv_c1
+caught   ledger/receive-confirms-others: a receive also confirms every older send; a law is false at its witness; first proof to break: recv_c3
+caught   ledger/momentum-redirects: a momentum moves each send to the next account; a law is false at its witness; first proof to break: confirm_pending
+caught   ledger/send-keeps-number: a send does not move the count of sends on, so the next one gets its number; a law is false at its witness; first proof to break: snd_n_pay
+caught   ledger/no-height-check: a send is accepted at any height; a law is false at its witness; first proof to break: step_exact
+caught   ledger/height-not-raised: a send leaves its account's height as it was; a law is false at its witness; first proof to break: snd_h_pay
+caught   ledger/send-not-recorded: a send records twice its amount in transit; a law is false at its witness; first proof to break: snd_pay
+caught   escrow/unlock-keeps-entry: an unlock pays and leaves the entry in place; a law is false at its witness; first proof to break: unlock_exact
+caught   escrow/reclaim-keeps-entry: a reclaim pays and leaves the entry in place; a law is false at its witness; first proof to break: reclaim_exact
+caught   escrow/claim-keeps-entry: a PTLC unlock pays and leaves the entry in place; a law is false at its witness; first proof to break: claim_exact
+caught   escrow/cancel-keeps-amount: a stake cancel pays and leaves the amount in the entry; a law is false at its witness; first proof to break: cancel_exact
+caught   escrow/refund-doubled: a failed call gives back twice the amount; a law is false at its witness; first proof to break: fail_same
+caught   escrow/refund-missing: a failed call keeps the amount; a law is false at its witness; first proof to break: fail_same
+caught   escrow/payout-from-another: an unlock pays the amount of the entry and of the next one; a law is false at its witness; first proof to break: unlock_exact
+caught   escrow/claim-after-expiry: a PTLC unlock pays after the expiry; a law is false at its witness; first proof to break: Laws.claim_only_in_time
+caught   escrow/failed-call-refused: a failed call the balance covers is refused instead of refunded; a law is false at its witness; first proof to break: fail_same
+caught   escrow/second-cancel-refused: a cancel of a cancelled stake is refused; a law is false at its witness; first proof to break: cancel_exact
+caught   escrow/payout-doubled: a payout credits twice the entry's amount; a law is false at its witness; first proof to break: pay_exact
+caught   escrow/entry-doubled: a create records twice the amount it took; a law is false at its witness; first proof to break: create_pay
+caught   escrow/payout-drops-another: paying one entry removes another one as well; a law is false at its witness; first proof to break: skip_exact
+caught   escrow/reclaim-before-expiry: the maker can reclaim before the expiry; a law is false at its witness; first proof to break: Laws.unlock_pays_once
+caught   escrow/reclaim-by-anyone: any account can reclaim after the expiry; a law is false at its witness; first proof to break: Laws.only_the_maker_reclaims
+caught   escrow/unlock-without-preimage: an unlock with the wrong preimage pays; a law is false at its witness; first proof to break: Laws.wrong_preimage_pays_nothing
+caught   escrow/unlock-after-expiry: an unlock after the expiry pays; a law is false at its witness; first proof to break: Laws.reclaim_pays_once
+
+== 4. node
+52 scenarios
+  create  accepted  131  refused   82
+  unlock  accepted   22  refused  103
+  reclaim accepted   13  refused  121
+  failed calls refunded   42  not made   47
+--- PASS: TestEscrowModelMatchesHtlc (7.08s)
+52 scenarios
+  create  accepted  131  refused   82
+  unlock  accepted   22  refused  103
+  reclaim accepted   13  refused  121
+  failed calls refunded   42  not made   47
+--- PASS: TestEscrowModelMatchesPtlc (8.15s)
+46 scenarios, 481 account blocks
+  refused   69 times: insufficient balance for transfer
+  refused  105 times: account-block from-block doesn't exist
+  refused    5 times: account-block from-block already received
+  refused   54 times: account-block from-block receiver mismatch
+  refused   71 times: account-block previous block is missing
+  refused   14 times: account-block prevHash exists but it has a cemented block on top of it
+  refused   39 times: account-block prevHeight is cemented but has different hash
+--- PASS: TestLedgerModelMatchesNode (2.05s)
+12 rounds: the pending block was replaced 6 times and kept 6 times
+--- PASS: TestReplacementSpendsOnce (0.25s)
+--- PASS: TestRollbackKeepsTotal (0.02s)
+46 scenarios
+  lock    accepted  135  refused   63
+  cancel  accepted   48  refused  207
+  cancels accepted that paid zero: 11
+--- PASS: TestEscrowModelMatchesStake (4.61s)
+46 scenarios
+  lock    accepted  135  refused   63
+  cancel  accepted   37  refused  218
+  cancels accepted that paid zero: 0
+--- PASS: TestEscrowModelMatchesStakeAfterSpork (6.40s)
+46 scenarios
+  lock    accepted  135  refused   63
+  cancel  accepted   37  refused  218
+  cancels accepted that paid zero: 0
+--- PASS: TestEscrowModelMatchesFusion (4.43s)
+ok  	github.com/zenon-network/go-zenon/test/bend	33.072s
+
+== 5. node faults
+caught   overspend-accepted: the node accepts a send above the balance (vm/vm.go); TestLedgerModelMatchesNode fails, 32 scenarios differ
+caught   no-received-check: the node lets an account receive a send it has received (verifier/account_block.go); TestLedgerModelMatchesNode fails, 3 scenarios differ
+caught   no-recipient-rule: the node lets any account receive a send (verifier/account_block.go); TestLedgerModelMatchesNode fails, 30 scenarios differ
+caught   htlc-unlock-keeps-entry: the node pays an HTLC unlock and keeps the entry (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 19 scenarios differ
+caught   htlc-expired-unlock-succeeds: the node reports an expired HTLC unlock as accepted, without paying (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 10 scenarios differ
+caught   htlc-reclaim-before-expiry: the node lets the maker reclaim an HTLC before it expires (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 9 scenarios differ
+caught   htlc-reclaim-by-anyone: the node lets any account reclaim an expired HTLC (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 3 scenarios differ
+caught   ptlc-unlock-keeps-entry: the node pays a PTLC unlock and keeps the entry (vm/embedded/implementation/ptlc.go); TestEscrowModelMatchesPtlc fails, 19 scenarios differ
+caught   stake-cancel-keeps-amount: the node pays a stake cancel and leaves the amount in the entry (vm/embedded/implementation/stake.go); TestEscrowModelMatchesStake fails, 7 scenarios differ
+caught   stake-cancel-twice-after-spork: the node accepts a second cancel of an already-revoked stake after DynamicPlasmaSpork (vm/embedded/implementation/stake.go); TestEscrowModelMatchesStakeAfterSpork fails, 7 scenarios differ
+caught   fusion-cancel-keeps-entry: the node pays a fusion cancel and keeps the entry (vm/embedded/implementation/plasma.go); TestEscrowModelMatchesFusion fails, 30 scenarios differ
+caught   refund-missing: the node keeps the amount of a call the contract refuses (vm/vm.go); TestEscrowModelMatchesHtlc fails, 31 scenarios differ
+caught   refund-doubled: the node gives back twice the amount of a call the contract refuses (vm/vm.go); TestEscrowModelMatchesHtlc fails, 31 scenarios differ
+
+== 6. exhaustive
+TestExhaustiveLedger           every sequence of up to 2 of 11 steps:    132 of 132 compared, 0 different  PASS
+TestExhaustiveLedgerAfterSend  every sequence of up to 2 of 11 steps:    132 of 132 compared, 0 different  PASS
+TestExhaustiveHtlc             every sequence of up to 2 of 9 steps:     90 of 90 compared, 0 different  PASS
+TestExhaustivePtlc             every sequence of up to 2 of 9 steps:     90 of 90 compared, 0 different  PASS
+TestExhaustiveStake            every sequence of up to 3 of 6 steps:    258 of 258 compared, 0 different  PASS
+TestExhaustiveFusion           every sequence of up to 3 of 6 steps:    258 of 258 compared, 0 different  PASS
+exhaustive: checked 6 tests in 1 shards
+
+PASS  logs in /home/mrstockholmez/.openclaw/workspace/results/bend-phase32-20261209/go-zenon

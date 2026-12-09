@@ -1,0 +1,321 @@
+=== Step 0: Version Pin (expected: bend 2.0.40) ===
+  runtime (native /home/mrstockholmez/.local/bin/bend): bend 2.0.40
+  verdict (docker go-zenon-bend:2.0.40-verdict): bend 2.0.40
+  suites: arith_abi storage_overlay plasma pool_recency elections_index ledger rewards escrow bridge_swap sync_reorg selector_rpc
+=== Step 1: Proofs (--check-only, mode=native) ===
+  [ok] test/bend/common/arith.bend: ALL PROOFS CHECK
+  [ok] test/bend/arith_abi/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/storage_overlay/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/plasma/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/pool_recency/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/elections_index/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/ledger/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/rewards/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/escrow/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/bridge_swap/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/sync_reorg/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/selector_rpc/PROOF.bend: ALL PROOFS CHECK
+=== Step 2: Lean 4.34.0 Verdict (go-zenon-bend:2.0.40-verdict, --network none, :ro) ===
+  [ok] test/bend/arith_abi/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/storage_overlay/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/plasma/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/pool_recency/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/elections_index/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/ledger/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/rewards/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/escrow/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/bridge_swap/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/sync_reorg/PROOF.bend --verdict: ALL PROOFS CHECK
+  [ok] test/bend/selector_rpc/PROOF.bend --verdict: ALL PROOFS CHECK
+=== Step 3: Witnessed Mutants (mode=native) ===
+  [ok]     arith_abi baseline witness.bend: True{}
+  [caught] arith_abi/floor-uses-trunc: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/limb-carry-dropped: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/sub-borrow-dropped: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/zero-minimal-writes-0x00: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/bech32-pad-false: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/abi-aliasing-budget-skipped: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/abi-aliasing-resets-decoded: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/abi-bool-ignores-high-bytes: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/abi-trailing-bytes-ignored: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/abi-dynamic-array-adds-head-offset: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/u256-mul-high-limb-dropped: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] arith_abi/amount-78-digits-accepted: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (arith_abi): 12/12 caught
+  [ok]     storage_overlay baseline witness.bend: True{}
+  [caught] storage_overlay/delete-falls-through-to-base: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/reset-wipes-pre-save-writes: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/done-discards-writes: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/changes-unsorted: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/rollback-restores-post-value: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/rollback-misses-prior-value-on-overwrite: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/native-delete-skips-rollback-entry: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/cache-delete-removes-height-marker: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/cache-prune-deletes-baseline: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/cache-find-returns-higher-height: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/set-frontier-included-in-block-hash: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/account-set-frontier-dropped-in-mom: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/overwrite-same-key-duplicates-patch: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/delete-nonexistent-corrupts-base: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/pop-leaves-patch-entry: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] storage_overlay/hot-cache-serves-stale-after-pop: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (storage_overlay): 16/16 caught
+  [ok]     plasma baseline witness.bend: True{}
+  [caught] plasma/fuse-accepts-below-min-amount: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/fuse-ignores-unit-cost-multiple: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/fuse-double-credits-vault: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/fuse-wrong-expiration-offset: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/cancel-allows-early-revoke: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/cancel-allows-non-owner: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/fusion-plasma-ignores-max-cap: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/submit-ignores-pending-in-cap: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/confirm-blocked-by-pending: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/tick-drops-pending-without-confirm: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/selector-releases-used-on-skip: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/selector-continues-skipped-address: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/selector-skip-aborts-other-addresses: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/pow-unsigned-d1-nonzero: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/pow-unsigned-uses-quotient-not-complement: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/pow-legacy-uses-unsigned-above-half: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/pow-legacy-max-diff-nonzero: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/pow-strict-uses-legacy: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/pow-plasma-ignores-cap: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/base-plasma-embedded-nonzero: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/base-plasma-pure-fused-swapped: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/base-plasma-mixed-drops-remainder: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/base-plasma-mixed-swaps-weights: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/valid-price-divides-after-mul: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/valid-price-uses-strict-gt: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/higher-price-omits-base-scaling: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/dp-step-down-uses-quo: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/dp-exact-target-clamps-or-changes: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/dp-ignores-min-resource-price: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/dp-ignores-pmax-clamp: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/dp-ignores-pmin-clamp: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/dp-step-up-subtracts-delta: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/spork-active-at-height-one: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/spork-activation-no-delay: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/spork-allows-reactivation: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/spork-strict-gt-enforcement: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] plasma/plasma-vars-allows-target-sum-exceed-max-base: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (plasma): 37/37 caught
+  [ok]     pool_recency baseline witness.bend: True{}
+  [caught] pool_recency/sequencer-lifo-order: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/sequencer-pop-skips-two: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/receive-deletes-permanent-unreceived: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/sender-mailbox-writes-recipient: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/recency-active-before-dp-spork: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/recency-blocks-embedded: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/recency-skips-canonical-check: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/recency-allows-stale-spork-ack: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/recency-keeps-descendants-after-evict: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/pool-cap-blocks-embedded: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/pool-tiebreak-prefers-larger-hash: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/pool-replaces-embedded-changes-hash: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/force-add-drops-higher-blocks: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] pool_recency/genesis-skips-supply-check: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (pool_recency): 14/14 caught
+  [ok]     elections_index baseline witness.bend: True{}
+  [caught] elections_index/index-forgets-old-pillar-on-redelegate: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/index-keeps-revoked-pillar-weight: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/index-misses-receiver-znn-credit: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/index-drifts-on-rollback: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/momentum-before-time-allows-equal: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/tick-1-uses-tick-formula: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/unselected-top15-dropped-from-groupB: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/groupB-resorted-after-append: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/compound-caches-unfinished-epoch: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/compound-divides-by-288-when-partial: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/reorg-keeps-stale-period-point: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/sort-pd-tiebreak-descending-name: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/pillar-own-stake-counted-without-delegation: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/finality-watermark-ignored: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] elections_index/off-grid-timestamp-accepted: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (elections_index): 15/15 caught
+  [ok]     ledger baseline witness.bend: True{}
+  [caught] ledger/send-does-not-debit: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/send-allows-overspend: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/send-skips-height-contig: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/send-auto-confirms: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/receive-skips-height-contig: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/receive-allows-unconfirmed: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/receive-allows-double-spend: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/receive-ignores-strict-addressee: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/mainnet-gate-allows-non-mainnet-mismatch: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/mainnet-gate-uses-le-instead-of-lt: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/momentum-credits-balance: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/embedded-refund-spork-ignores-deposit: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/rollback-stalls-post-spork-contract: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/bsearch-skips-mid-on-left: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/spork-active-at-height-one: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] ledger/burn-recovery-allows-non-burn: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (ledger): 16/16 caught
+  [ok]     rewards baseline witness.bend: True{}
+  [caught] rewards/znn-tail-emission-zeroed: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/qsr-tail-emission-inflated: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/znn-shares-exceed-100pct: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/qsr-shares-exceed-100pct: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-per-mom-uses-ceil-div: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/delegation-locks-znn-balance: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/delegation-counts-undelegated-znn: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/undelegate-wipes-past-epoch-snapshot: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/epoch-backer-avg-uses-ceil: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/terms-effective-at-current-epoch: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/terms-skips-baseline-at-zero: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/terms-prune-deletes-governing-record: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/terms-resolve-ignores-spork-uses-live: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/terms-accepts-pct-over-100: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-zero-expected-pays-block-reward: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-zero-backer-burns-to-give: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-swaps-give-block-and-delegate: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-to-give-uses-ceil-div: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-backer-share-uses-ceil-div: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/pillar-deleg-reward-skips-exp-division: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/sentinel-90pct-uses-ge-not-gt: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/sentinel-ignores-start-lt-end: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/sentinel-share-uses-ceil-div: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/sentinel-allows-reregister-after-revoke: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/stake-weight-offset-uses-10-not-9: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/stake-share-uses-ceil-div: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/stake-pre-dp-prunes-when-zero-sum: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/update-post-dp-ignores-50-cap: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/update-epoch-skips-settle-delay: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/collect-reward-allows-double-claim: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] rewards/add-reward-skips-zero-write: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (rewards): 31/31 caught
+  [ok]     escrow baseline witness.bend: True{}
+  [caught] escrow/htlc-unlock-allows-at-expiry: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/htlc-unlock-keeps-entry: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/htlc-unlock-pays-sender: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/htlc-proxy-default-denied: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/htlc-skips-post-dp-255-gate: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/htlc-reclaim-ignores-maker: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/htlc-skips-hashlock-check: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/ptlc-allows-secp256k1-reclaim-lock: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/ptlc-allows-zero-dest-for-secp256k1: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/ptlc-proxy-unlock-pays-sender: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/ptlc-reclaim-skips-lock-check: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/ptlc-secp256k1-bad-scalar-wrong-err: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/stake-cancel-post-dp-allows-second: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/stake-cancel-keeps-amount-nonzero: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/plasma-cancel-early-before-expiry: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/plasma-cancel-keeps-zero-beneficiary: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] escrow/vm-failed-call-skips-refund: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (escrow): 17/17 caught
+  [ok]     bridge_swap baseline witness.bend: True{}
+  [caught] bridge_swap/swap-allows-double-claim: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/swap-decay-omits-plus-one: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/swap-decay-starts-at-epoch-0: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/owned-wrap-burns-full-amount: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/unowned-wrap-locks-net-only: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/wrap-net-skips-fee-deduction: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/unwrap-ignores-log-index: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/redeem-skips-delay-check: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/redeem-allows-revoked: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/redeem-allows-double-redeem: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/unhalt-cooldown-uses-le: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/time-challenge-uses-le-not-lt: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/guardian-majority-uses-ge: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/liquidity-tuple-post-dp-uses-wrapped-sum: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] bridge_swap/legacy-liquidity-fixes-11th-epoch-skip: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (bridge_swap): 15/15 caught
+  [ok]     sync_reorg baseline witness.bend: True{}
+  [caught] sync_reorg/parallel-aborts-crypto-before-context: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/parallel-skips-pow-verdict: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/reorg-allows-depth-31: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/reorg-allows-equal-height: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/reorg-failed-side-forgets-mempool-restore: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/reorg-failed-side-keeps-partial-chain: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/reorg-ignores-finality-watermark: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/side-invalid-skips-origin-quarantine: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/batch-rejected-keeps-session-origin: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/budget-miss-cost-is-1-not-8: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/budget-burst-disconnect-disabled: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] sync_reorg/peerdb-evicts-established-before-newcomer: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (sync_reorg): 12/12 caught
+  [ok]     selector_rpc baseline witness.bend: True{}
+  [caught] selector_rpc/selector-users-before-contracts: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/selector-splits-contract-batch: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/selector-forgets-skipped-address: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/selector-ignores-wire-budget: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/selector-ignores-plasma-budget: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/selector-tiebreak-uses-smaller-hash: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/rpc-batch-cap-skips-tail-truncation: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/rpc-batch-count-allows-over-cap: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/rpc-concurrency-gate-allows-257: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  [caught] selector_rpc/rpc-ws-sub-ignores-per-conn-cap: proof=SOME PROOFS FAIL, witness=True{} -> False{}
+  summary (selector_rpc): 10/10 caught
+=== Step 4: Go Differential Trace (-tags bendrules, BEND_RANDOM=40) ===
+  [ok] Step 4 (arith_abi): go test -tags bendrules -run TestBendArithABI PASS
+  [ok] Step 4 (storage_overlay): go test -tags bendrules -run TestBendStorageOverlay PASS
+  [ok] Step 4 (plasma): go test -tags bendrules -run TestBendPlasma PASS
+  [ok] Step 4 (pool_recency): go test -tags bendrules -run TestBendPoolRecency PASS
+  [ok] Step 4 (elections_index): go test -tags bendrules -run TestBendElectionsIndex PASS
+  [ok] Step 4 (ledger): go test -tags bendrules -run TestBendLedger PASS
+  [ok] Step 4 (rewards): go test -tags bendrules -run TestBendRewards PASS
+  [ok] Step 4 (escrow): go test -tags bendrules -run TestBendEscrow PASS
+  [ok] Step 4 (bridge_swap): go test -tags bendrules -run TestBendBridgeSwap PASS
+  [ok] Step 4 (sync_reorg): go test -tags bendrules -run TestBendSyncReorg PASS
+  [ok] Step 4 (selector_rpc): go test -tags bendrules -run TestBendSelectorRPC PASS
+=== Step 5: Go -overlay Node Fault Injection ===
+  [caught] arith_abi/u256-add-drop-carry: bend-diff(u256-add-carry-limb0): node='uadd 0,0,0,0 c=0' vs model='uadd 0,1,0,0 c=0'
+  [caught] arith_abi/floor-div-uses-trunc: bend-diff(floor-div-neg-1-20): node='fdiv 0' vs model='fdiv -1'
+  [caught] arith_abi/abi-aliasing-budget-disabled: bend-diff(abi-alias2-over-budget): node='alias2 ok=True' vs model='alias2 ok=False'
+  [caught] arith_abi/abi-bool-skip-high-zero-check: bend-diff(abi-bool-dirty-hi-one): node='bool True' vs model='bool None'
+node_faults: 4/4 caught (missed=0, errors=0)
+  [caught] storage_overlay/overlay-get-skip-deleted-tombstone: bend-diff(overlay-delete-hides-base-and-hot): node='ov_get Some=100' vs model='ov_get None'
+  [caught] storage_overlay/overlay-reset-rewinds-to-zero: bend-diff(overlay-save-reset-preserves-pre-save): node='ov_get None' vs model='ov_get Some=55'
+  [caught] storage_overlay/overlay-changes-unsorted: bend-diff(overlay-delete-hides-base-and-hot): node='ov_changes D:11,P:10:300' vs model='ov_changes P:10:300,D:11'
+  [caught] storage_overlay/cache-prune-deletes-baseline: bend-diff(cache-prune-preserves-baseline-and-other-addr): node='cc_has False' vs model='cc_has True'
+  [caught] storage_overlay/cache-extractor-delete-omits-zero-marker: bend-diff(cache-delete-writes-zero-marker): node='cc_has False' vs model='cc_has True'
+node_faults: 5/5 caught (missed=0, errors=0)
+  [caught] plasma/dp-step-down-uses-trunc: bend-diff(nrp-euclidean-step-down-and-clamps): node='nrp 1050' vs model='nrp 1049'
+  [caught] plasma/pow-legacy-uses-unsigned-target: bend-diff(pow-legacy-signed-wrap-pr346): node='pow_l 18446744073709551614' vs model='pow_l 2'
+  [caught] plasma/dp-valid-price-uses-strict-gt: bend-diff(price-value-and-valid-price-boundaries): node='vprice False' vs model='vprice True'
+  [caught] plasma/dp-compute-base-plasma-drops-remainder: bend-diff(base-plasma-conservation-and-branches): node='base_p bf=3 bw=3' vs model='base_p bf=3 bw=4'
+node_faults: 4/4 caught (missed=0, errors=0)
+  [caught] pool_recency/pool-tiebreak-prefers-larger-hash: bend-diff(pool-priority-order-and-smaller-hash-tiebreak): node='pool_beats True' vs model='pool_beats False'
+  [caught] pool_recency/recency-allows-stale-spork-ack: bend-diff(recency-canonical-and-enforced-sporks): node='rec_check Ok' vs model='rec_check ErrStale'
+  [caught] pool_recency/sequencer-pop-skips-two: bend-diff(mailbox-embedded-fifo-sequencer): node='mb_seq_drain 11,33' vs model='mb_seq_drain 11,22,33'
+node_faults: 3/3 caught (missed=0, errors=0)
+  [caught] elections_index/index-forgets-old-pillar-on-redelegate: bend-diff(delegation-index-redelegate-and-lifecycle): node='idx_q idx=40 full=0' vs model='idx_q idx=0 full=0'
+  [caught] elections_index/tick-1-uses-tick-formula: bend-diff(proof-time-before-time-and-on-grid-slots): node='proof_time 1000' vs model='proof_time 1001'
+  [caught] elections_index/compound-divides-by-288-when-partial: bend-diff(compound-cache-partial-avg-and-reorg): node='cp_avg 0' vs model='cp_avg 50'
+  [caught] elections_index/finality-watermark-ignored: bend-diff(finality-watermark-reorg-clamping): node='max_reorg 30' vs model='max_reorg 10'
+node_faults: 4/4 caught (missed=0, errors=0)
+  [caught] ledger/ledger-overspend-allowed: bend-diff(dual-ledger-overspend-and-send-contiguity): node='send Ok next_id=1 bal=0 h=1 total=150' vs model='send ErrInsufficientBalance next_id=0 bal=100 h=0 total=100'
+  [caught] ledger/ledger-receive-twice-allowed: bend-diff(confirm-and-receive-once-lifecycle): node='recv Ok bal=150 h=2 total=275' vs model='recv ErrAlreadyReceived bal=75 h=1 total=200'
+  [caught] ledger/ledger-receiver-mismatch-allowed-post-gate: bend-diff(mainnet-receiver-mismatch-height-gate): node='gate allow_mismatch=True strict=False' vs model='gate allow_mismatch=False strict=True'
+  [caught] ledger/ledger-embedded-refund-deposit-blocked: bend-diff(embedded-refund-spork-deposit-and-rollback): node='emb_recv RefundContract=25' vs model='emb_recv Deposited=25'
+  [caught] ledger/ledger-burn-recovery-height-off-by-one: bend-diff(token-burn-recovery-bsearch-and-ma-validation): node='bsearch Some=11' vs model='bsearch Some=10'
+node_faults: 5/5 caught (missed=0, errors=0)
+  [caught] rewards/sentinel-uptime-allows-exact-90pct: bend-diff(sentinel-strict-over-90pct-uptime-and-dist): node='sent_elig True' vs model='sent_elig False'
+  [caught] rewards/pillar-zero-backer-drops-togive: bend-diff(pillar-two-pool-split-and-zero-backer-fallback): node='pillar_split owner=100 tg=100 bsum=0 backers=-' vs model='pillar_split owner=200 tg=100 bsum=0 backers=-'
+  [caught] rewards/pillar-epoch-terms-overwrites-unsettled: bend-diff(epoch-reward-terms-spork-protection-and-pruning): node='terms_res gb=10 gd=90' vs model='terms_res gb=0 gd=50'
+  [caught] rewards/collect-reward-keeps-deposit: bend-diff(isolated-collect-reward-claim-once-and-zero-write): node='rew_col ok=True z=40 q=10 rem_z=40 rem_q=10' vs model='rew_col ok=True z=40 q=10 rem_z=0 rem_q=0'
+  [caught] rewards/stake-update-ignores-50-cap: bend-diff(update-50-epoch-cap-and-delay-guards): node='upd_cap settled=80 next=80' vs model='upd_cap settled=50 next=50'
+node_faults: 5/5 caught (missed=0, errors=0)
+  [caught] escrow/htlc-unlock-allows-at-expiry: bend-diff(written-htlc-lifecycle-proxy-and-windows[6] (htlc_unlock 1 20 1 100 32 777)): node='htlc_unlock ok=True err=None rcp=20 pay=50 hv=0' vs model='htlc_unlock ok=False err=ErrExpired rcp=0 pay=0 hv=50'
+  [caught] escrow/htlc-proxy-unlock-ignores-deny: bend-diff(written-htlc-lifecycle-proxy-and-windows[14] (htlc_unlock 1 99 1 50 32 777)): node='htlc_unlock ok=True err=None rcp=20 pay=50 hv=0' vs model='htlc_unlock ok=False err=ErrPermissionDenied rcp=0 pay=0 hv=50'
+  [caught] escrow/ptlc-reclaim-ignores-reclaim-lock: bend-diff(written-ptlc-all-types-reclaim-locks-and-faults[15] (ptlc_reclaim 0 10 2 99 0 0)): node='ptlc_reclaim ok=False err=ErrReclaimNotDue rcp=0 pay=0 pv=60' vs model='ptlc_reclaim ok=False err=ErrReclaimSignatureRequired rcp=0 pay=0 pv=60'
+  [caught] escrow/ptlc-allows-secp256k1-reclaim-lock: bend-diff(written-ptlc-all-types-reclaim-locks-and-faults[5] (ptlc_create 1 10 40 10 100 0 32 101 20 1 1 2 33 103)): node='ptlc_create ok=True err=None ref=0 pv=40' vs model='ptlc_create ok=False err=ErrInvalidPointType ref=40 pv=0'
+  [caught] escrow/stake-post-dp-cancel-allows-double-revoke: bend-diff(written-stake-pre-post-dp-cancel-and-weights[12] (stake_cancel 1 10 1 20)): node='stake_cancel ok=True err=None rcp=10 pay=0 sv=200' vs model='stake_cancel ok=False err=ErrStakeAlreadyRevoked rcp=0 pay=0 sv=200'
+  [caught] escrow/plasma-cancel-fuse-skips-expiry: bend-diff(written-plasma-fuse-cancel-and-beneficiary-delete[7] (plasma_cancel 10 1 40)): node='plasma_cancel ok=True err=None rcp=10 pay=20 plv=30' vs model='plasma_cancel ok=False err=ErrRevokeNotDue rcp=0 pay=0 plv=50'
+node_faults: 6/6 caught (missed=0, errors=0)
+  [caught] bridge_swap/swap-decay-wrong-epoch-offset: bend-diff(swap-decay-boundaries-and-claim-once): node='swap_decay pct=100 out=250' vs model='swap_decay pct=90 out=225'
+  [caught] bridge_swap/bridge-redeem-skips-delay-check: bend-diff(bridge-unwrap-revoke-redeem-lifecycle): node='br_redeem Ok paid=60 locked=40' vs model='br_redeem ErrDelayNotElapsed paid=0 locked=100'
+  [caught] bridge_swap/bridge-time-challenge-allows-equal-height: bend-diff(time-challenge-strict-lt-and-restart): node='tc_step Executed hash=0 start=20' vs model='tc_step NotDue hash=10 start=20'
+  [caught] bridge_swap/liquidity-post-dp-skips-10000-bps-check: bend-diff(liquidity-tuples-pre-dp-wrap-vs-post-dp-exact): node='liq_tuples True' vs model='liq_tuples False'
+  [caught] bridge_swap/liquidity-legacy-update-skips-11th-quirk: bend-diff(liquidity-legacy-11th-skip-and-post-spork-cap): node='liq_legacy last=10 blocks=20 paid=10 skipped=0' vs model='liq_legacy last=11 blocks=20 paid=10 skipped=1'
+node_faults: 5/5 caught (missed=0, errors=0)
+  [caught] sync_reorg/reorg-allows-equal-height: bend-diff(written-reorg-strict-gt-rollback-restore-and-quarantine[3] (reorg_import 2 7 31,1,10)): node='reorg_import status=Ok height=3 canon=31,2,1 mp=20,30 quarantined=3' vs model='reorg_import status=ErrInconclusive height=3 canon=3,2,1 mp=10,20,30 quarantined=3'
+  [caught] sync_reorg/reorg-allows-depth-above-30: bend-diff(written-reorg-depth-above-30-refused[2] (reorg_import 1 9 101,1,0;102,1,0;103,1,0;104,1,0;105,1,0;106,1,0;107,1,0;108,1,0;109,1,0;110,1,0;111,1,0;112,1,0;113,1,0;114,1,0;115,1,0;116,1,0;117,1,0;118,1,0;119,1,0;120,1,0;121,1,0;122,1,0;123,1,0;124,1,0;125,1,0;126,1,0;127,1,0;128,1,0;129,1,0;130,1,0;131,1,0;132,1,0)): node='reorg_import status=Ok height=33 canon=132,131,130,129,128,127,126,125,124,123,122,121,120,119,118,117,116,115,114,113,112,111,110,109,108,107,106,105,104,103,102,101,1 mp=- quarantined=-' vs model='reorg_import status=ErrMisplaced height=32 canon=32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1 mp=- quarantined=-'
+  [caught] sync_reorg/budget-drops-8x-miss-penalty: bend-diff(written-request-budget-8x-miss-penalty-and-refill[1] (budget_cost 1 1)): node='budget_cost cost=2' vs model='budget_cost cost=9'
+  [caught] sync_reorg/peerdb-evicts-established-before-newcomer: bend-diff(written-peerdb-two-tier-eviction-fanout-and-story[5] (peer_evict 16 8)): node='peer_evict victim_id=1 victim_origin=1 newcomer=False remaining=3' vs model='peer_evict victim_id=3 victim_origin=2 newcomer=True remaining=3'
+node_faults: 4/4 caught (missed=0, errors=0)
+  [caught] selector_rpc/selector-tiebreak-prefers-smaller-hash: bend-diff(written-priority-polarity-selector-larger-vs-pool-smaller[0] (compare_priority 10 3 10 7)): node='compare_priority sel=True sel_rev=False pool=True pool_rev=False' vs model='compare_priority sel=False sel_rev=True pool=True pool_rev=False'
+  [caught] selector_rpc/rpc-batch-skips-32003-cap: bend-diff(written-rpc-batch-32003-tail-truncation-and-count-cap[2] (rpc_batch_pack 129 60,70,40)): node='rpc_batch_pack len=3 ok_bytes=170 tail_ok=True items=ok:60,ok:70,ok:40' vs model='rpc_batch_pack len=3 ok_bytes=60 tail_ok=True items=ok:60,err32003,err32003'
+  [caught] selector_rpc/rpc-concurrency-gate-allows-above-256: bend-diff(written-http-concurrency-gate-256-ws-sub-caps-and-story[3] (http_gate_admit)): node='http_gate_admit admitted=True status=200 err=Ok in_flight=5' vs model='http_gate_admit admitted=False status=503 err=-32005 in_flight=4'
+node_faults: 3/3 caught (missed=0, errors=0)
+=== Step 6: Sharded Exhaustive [skipped: DEPTH=0] ===
+=== ALL ENABLED VERIFICATION STEPS PASSED ===

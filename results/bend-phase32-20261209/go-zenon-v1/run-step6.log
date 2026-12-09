@@ -1,0 +1,44 @@
+=== Step 0: Version Pin (expected: bend 2.0.40) ===
+  runtime (native /home/mrstockholmez/.local/bin/bend): bend 2.0.40
+  suites: arith_abi storage_overlay plasma pool_recency elections_index ledger rewards escrow bridge_swap sync_reorg selector_rpc
+=== Step 1: Proofs (--check-only, mode=native) ===
+  [ok] test/bend/common/arith.bend: ALL PROOFS CHECK
+  [ok] test/bend/arith_abi/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/storage_overlay/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/plasma/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/pool_recency/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/elections_index/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/ledger/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/rewards/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/escrow/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/bridge_swap/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/sync_reorg/PROOF.bend: ALL PROOFS CHECK
+  [ok] test/bend/selector_rpc/PROOF.bend: ALL PROOFS CHECK
+=== Step 2: Verdict [skipped: VERDICT=0] ===
+=== Step 3: Witnessed Mutants [skipped: MUTANTS=0] ===
+=== Step 4: Go Differential Trace [skipped: NODE=0] ===
+=== Step 5: Go -overlay Node Fault Injection [skipped: FAULTS=0] ===
+=== Step 6: Sharded Exhaustive (DEPTH=2, SHARDS=4) ===
+  [ok] exhaustive TestBendArithABIExhaustive: shards=4 depth=2 steps=465 compared=240 different=0 digest=d32a9c2f5f8cca6d2d6de62015276d387ea41d0f86d5974c3525b4c1d0e62a3c
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendStorageOverlayExhaustive: shards=4 depth=2 steps=1412 compared=156 different=0 digest=f256b5c5f67eface3c7a86061e2967cee7218f2d2bdd2271f54abf40eb4c1332
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendPlasmaExhaustive: shards=4 depth=2 steps=640 compared=110 different=0 digest=0f6a1d0ca1c492014a0518873f70672e199cf45405bf7d2a4da38e8282fed839
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendPoolRecencyExhaustive: shards=4 depth=2 steps=803 compared=72 different=0 digest=5ae7d80b8ca1fd5f565ccc6e36d0c534296f55aa13602b8c75ad4ec7c60240f4
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendElectionsIndexExhaustive: shards=4 depth=2 steps=646 compared=72 different=0 digest=d3a96a60b00210e703876bd19c2cedd422378e1855c736ac655d9bc45576c296
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendLedgerExhaustive: shards=4 depth=2 steps=202 compared=30 different=0 digest=07958e5211ad442ef4f6f36498c03b47bf631500225932f7913dc13de8bcf6aa
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendRewardsExhaustive: shards=4 depth=2 steps=527 compared=72 different=0 digest=dce74535015f84646b5b98c8a75618e2f7323ec66b7aebcb51172b3e68558e57
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendEscrowExhaustive: shards=4 depth=2 steps=308 compared=30 different=0 digest=81f96b10516b01d2b027a0cfb9a21d41fbfb82541b725f6f03111d014e268dc0
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendBridgeSwapExhaustive: shards=4 depth=2 steps=629 compared=72 different=0 digest=836deb4c853ad4e9bee3d31b69db5c0cfbdd9cf05d3ca371ab0997891ed1597f
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendSyncReorgExhaustive: shards=4 depth=2 steps=286 compared=30 different=0 digest=d16ab65a6c1cea2a769bb5b40952a0f7e98ba81e90eeb73e80fc16bb1f4c51a3
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+  [ok] exhaustive TestBendSelectorRPCExhaustive: shards=4 depth=2 steps=374 compared=30 different=0 digest=64b146e37ca04a8402d2eb2f345a5ebfe2870dd6810e69d28dcd612184866e02
+summary: 1 exhaustive test(s) verified cleanly (different=0)
+=== ALL ENABLED VERIFICATION STEPS PASSED ===

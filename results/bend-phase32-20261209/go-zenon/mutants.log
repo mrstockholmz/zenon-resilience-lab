@@ -1,0 +1,33 @@
+caught   ledger/no-balance-check: a send above the balance is accepted; a law is false at its witness; first proof to break: take_go
+caught   ledger/no-debit: a send leaves the sender's balance as it was; a law is false at its witness; first proof to break: take_go
+caught   ledger/no-received-check: a send can be received again by the same account; a law is false at its witness; first proof to break: recv_c3
+caught   ledger/no-received-mark: a receive leaves no mark; a law is false at its witness; first proof to break: recv_c3
+caught   ledger/no-recipient-rule: any account may receive a send; a law is false at its witness; first proof to break: recv_c2
+caught   ledger/double-credit: a receive credits twice the amount; a law is false at its witness; first proof to break: rcv_take
+caught   ledger/credit-wrong-account: a receive credits another account than the receiver; a law is false at its witness; first proof to break: rcv_take
+caught   ledger/debit-wrong-account: a send is taken from the addressee, not from the sender; a law is false at its witness; first proof to break: snd
+caught   ledger/send-to-wrong-account: a send is recorded as addressed to its sender; a law is false at its witness; first proof to break: Laws.without_recipient_rule_value_appears
+caught   ledger/receive-unconfirmed: a send no momentum has confirmed can be received; a law is false at its witness; first proof to break: recv_c1
+caught   ledger/receive-confirms-others: a receive also confirms every older send; a law is false at its witness; first proof to break: recv_c3
+caught   ledger/momentum-redirects: a momentum moves each send to the next account; a law is false at its witness; first proof to break: confirm_pending
+caught   ledger/send-keeps-number: a send does not move the count of sends on, so the next one gets its number; a law is false at its witness; first proof to break: snd_n_pay
+caught   ledger/no-height-check: a send is accepted at any height; a law is false at its witness; first proof to break: step_exact
+caught   ledger/height-not-raised: a send leaves its account's height as it was; a law is false at its witness; first proof to break: snd_h_pay
+caught   ledger/send-not-recorded: a send records twice its amount in transit; a law is false at its witness; first proof to break: snd_pay
+caught   escrow/unlock-keeps-entry: an unlock pays and leaves the entry in place; a law is false at its witness; first proof to break: unlock_exact
+caught   escrow/reclaim-keeps-entry: a reclaim pays and leaves the entry in place; a law is false at its witness; first proof to break: reclaim_exact
+caught   escrow/claim-keeps-entry: a PTLC unlock pays and leaves the entry in place; a law is false at its witness; first proof to break: claim_exact
+caught   escrow/cancel-keeps-amount: a stake cancel pays and leaves the amount in the entry; a law is false at its witness; first proof to break: cancel_exact
+caught   escrow/refund-doubled: a failed call gives back twice the amount; a law is false at its witness; first proof to break: fail_same
+caught   escrow/refund-missing: a failed call keeps the amount; a law is false at its witness; first proof to break: fail_same
+caught   escrow/payout-from-another: an unlock pays the amount of the entry and of the next one; a law is false at its witness; first proof to break: unlock_exact
+caught   escrow/claim-after-expiry: a PTLC unlock pays after the expiry; a law is false at its witness; first proof to break: Laws.claim_only_in_time
+caught   escrow/failed-call-refused: a failed call the balance covers is refused instead of refunded; a law is false at its witness; first proof to break: fail_same
+caught   escrow/second-cancel-refused: a cancel of a cancelled stake is refused; a law is false at its witness; first proof to break: cancel_exact
+caught   escrow/payout-doubled: a payout credits twice the entry's amount; a law is false at its witness; first proof to break: pay_exact
+caught   escrow/entry-doubled: a create records twice the amount it took; a law is false at its witness; first proof to break: create_pay
+caught   escrow/payout-drops-another: paying one entry removes another one as well; a law is false at its witness; first proof to break: skip_exact
+caught   escrow/reclaim-before-expiry: the maker can reclaim before the expiry; a law is false at its witness; first proof to break: Laws.unlock_pays_once
+caught   escrow/reclaim-by-anyone: any account can reclaim after the expiry; a law is false at its witness; first proof to break: Laws.only_the_maker_reclaims
+caught   escrow/unlock-without-preimage: an unlock with the wrong preimage pays; a law is false at its witness; first proof to break: Laws.wrong_preimage_pays_nothing
+caught   escrow/unlock-after-expiry: an unlock after the expiry pays; a law is false at its witness; first proof to break: Laws.reclaim_pays_once

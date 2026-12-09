@@ -1,0 +1,137 @@
+=== overspend-accepted: the node accepts a send above the balance
+  file   : vm/vm.go
+  node   : if !enoughFunds(vm.context, block) {
+  node   : return constants.ErrInsufficientBalance
+  node   : }
+  node   : 
+  node   : vm.context.SubBalance(
+  fault  : if !enoughFunds(vm.context, block) {
+  fault  : return nil
+  fault  : }
+  fault  : 
+  fault  : vm.context.SubBalance(
+  test   : TestLedgerModelMatchesNode -> caught
+    overspend: the node and the model disagree
+    node:  AAAAA 0 800000000000 100000000000 50000000000
+    model: RRRAR 1200000000000 800000000000 100000000000 50000000000
+
+=== no-received-check: the node lets an account receive a send it has received
+  file   : verifier/account_block.go
+  node   : if status {
+  node   : return ErrABFromBlockAlreadyReceived
+  fault  : if false && status {
+  fault  : return ErrABFromBlockAlreadyReceived
+  test   : TestLedgerModelMatchesNode -> caught
+    double-receive: the node and the model disagree
+    node:  AAAAAAAAAA 2000000001400 700 100000000000 50000000000
+    model: AAARARRARR 1199999999300 800000000700 100000000000 50000000000
+
+=== no-recipient-rule: the node lets any account receive a send
+  file   : verifier/account_block.go
+  node   : if !receiverMismatchTolerated(
+  fault  : if false && !receiverMismatchTolerated(
+  test   : TestLedgerModelMatchesNode -> caught
+    two-receivers: the node and the model disagree
+    node:  AAAAARAAR 1200000000000 800000000500 100000000500 50000000500
+    model: AARRARARR 1199999999500 800000000500 100000000000 50000000000
+
+=== htlc-unlock-keeps-entry: the node pays an HTLC unlock and keeps the entry
+  file   : vm/embedded/implementation/htlc.go
+  node   : common.DealWithErr(htlcInfo.Delete(context.Storage()))
+  node   : htlcLog.Debug("unlocked"
+  fault  : htlcLog.Debug("unlocked"
+  test   : TestEscrowModelMatchesHtlc -> caught
+    unlock-twice: the node and the model disagree
+    node:  AARRR 1199999999500 800000000500 100000000000 50000000000 entries 1
+    model: AARRR 1199999999500 800000000500 100000000000 50000000000 entries 0
+    unlock-twice step 1: unlock entry 0 by 1, right preimage or signature: true: the contract's status says accepted=true, but the entry was held before: true, after: true
+
+=== htlc-expired-unlock-succeeds: the node reports an expired HTLC unlock as accepted, without paying
+  file   : vm/embedded/implementation/htlc.go
+  node   : return nil, constants.ErrExpired
+  fault  : return nil, nil
+  test   : TestEscrowModelMatchesHtlc -> caught
+    expiry-edge-reclaim: the node and the model disagree
+    node:  AAAARA 1200000000000 800000000000 100000000000 50000000000 entries 0
+    model: ARAARA 1200000000000 800000000000 100000000000 50000000000 entries 0
+    expiry-edge-reclaim step 1: unlock entry 0 by 1, right preimage or signature: true: the contract's status says accepted=true, but the entry was held before: true, after: true
+
+=== htlc-reclaim-before-expiry: the node lets the maker reclaim an HTLC before it expires
+  file   : vm/embedded/implementation/htlc.go
+  node   : if momentum.Timestamp.Unix() < htlcInfo.ExpirationTime {
+  fault  : if false && momentum.Timestamp.Unix() < htlcInfo.ExpirationTime {
+  test   : TestEscrowModelMatchesHtlc -> caught
+    expiry-edge-reclaim: the node and the model disagree
+    node:  ARAAAR 1200000000000 800000000000 100000000000 50000000000 entries 0
+    model: ARAARA 1200000000000 800000000000 100000000000 50000000000 entries 0
+
+=== htlc-reclaim-by-anyone: the node lets any account reclaim an expired HTLC
+  file   : vm/embedded/implementation/htlc.go
+  node   : if htlcInfo.TimeLocked != sendBlock.Address {
+  fault  : if false && htlcInfo.TimeLocked != sendBlock.Address {
+  test   : TestEscrowModelMatchesHtlc -> caught
+    reclaim-twice: the node and the model disagree
+    node:  AARRRR 1200000000000 800000000000 100000000000 50000000000 entries 0
+    model: ARRARR 1200000000000 800000000000 100000000000 50000000000 entries 0
+
+=== ptlc-unlock-keeps-entry: the node pays a PTLC unlock and keeps the entry
+  file   : vm/embedded/implementation/ptlc.go
+  node   : common.DealWithErr(ptlcInfo.Delete(context.Storage()))
+  node   : deletePtlcReclaimLock(context, id)
+  fault  : deletePtlcReclaimLock(context, id)
+  test   : TestEscrowModelMatchesPtlc -> caught
+    unlock-twice: the node and the model disagree
+    node:  AARRR 1199999999500 800000000500 100000000000 50000000000 entries 1
+    model: AARRR 1199999999500 800000000500 100000000000 50000000000 entries 0
+    unlock-twice step 1: unlock entry 0 by 1, right preimage or signature: true: the contract's status says accepted=true, but the entry was held before: true, after: true
+
+=== stake-cancel-keeps-amount: the node pays a stake cancel and leaves the amount in the entry
+  file   : vm/embedded/implementation/stake.go
+  node   : stakeInfo.Amount = big.NewInt(0)
+  fault  : 
+  test   : TestEscrowModelMatchesStake -> caught
+    cancel-twice: the node and the model disagree
+    node:  AARR 1200000000000 800000000000 100000000000 50000000000 entries 1
+    model: AAAA 1200000000000 800000000000 100000000000 50000000000 entries 1
+    cancel-twice step 4: reclaim or cancel entry 0 by 0: accepted, and the stake is there: true, holding 5000000000, want it there and empty
+
+=== stake-cancel-twice-after-spork: the node accepts a second cancel of an already-revoked stake after DynamicPlasmaSpork
+  file   : vm/embedded/implementation/stake.go
+  node   : if stakeInfo.RevokeTime != 0 && context.IsDynamicPlasmaSporkEnforced() {
+  fault  : if false && stakeInfo.RevokeTime != 0 && context.IsDynamicPlasmaSporkEnforced() {
+  test   : TestEscrowModelMatchesStakeAfterSpork -> caught
+    cancel-twice: the node and the model disagree
+    node:  AAAA 1200000000000 800000000000 100000000000 50000000000 entries 0
+    model: AARR 1200000000000 800000000000 100000000000 50000000000 entries 0
+    cancel-twice step 5: reclaim or cancel entry 0 by 0: accepted a second cancel of an already-revoked stake (revoke time 1000000250 -> 1000000270)
+
+=== fusion-cancel-keeps-entry: the node pays a fusion cancel and keeps the entry
+  file   : vm/embedded/implementation/plasma.go
+  node   : common.DealWithErr(fusionInfo.Delete(context.Storage()))
+  fault  : 
+  test   : TestEscrowModelMatchesFusion -> caught
+    cancel-twice: the node and the model disagree
+    node:  AAAA 12010000000000 8000000000000 1000000000000 50000000000 entries 1
+    model: AARR 12000000000000 8000000000000 1000000000000 50000000000 entries 0
+    cancel-twice step 4: reclaim or cancel entry 0 by 0: accepted, and the fusion is still there, holding 5000000000
+
+=== refund-missing: the node keeps the amount of a call the contract refuses
+  file   : vm/vm.go
+  node   : if sendBlock.Amount.Sign() > 0 {
+  fault  : if false && sendBlock.Amount.Sign() > 0 {
+  test   : TestEscrowModelMatchesHtlc -> caught
+    refund-from-funds: the node and the model disagree
+    node:  AR 1199999999300 800000000000 100000000000 50000000000 entries 1
+    model: AR 1199999999500 800000000000 100000000000 50000000000 entries 1
+    refund-from-funds step 1: create by 0 for 1 amount 200 expiry 1000000210: refused, and the amount was not given back: the contract held 500 before and 700 after, and no block came back
+
+=== refund-doubled: the node gives back twice the amount of a call the contract refuses
+  file   : vm/vm.go
+  node   : Amount:        new(big.Int).Set(sendBlock.Amount),
+  fault  : Amount:        new(big.Int).Lsh(sendBlock.Amount, 1),
+  test   : TestEscrowModelMatchesHtlc -> caught
+    refund-from-funds: the node and the model disagree
+    node:  AR 1199999999700 800000000000 100000000000 50000000000 entries 1
+    model: AR 1199999999500 800000000000 100000000000 50000000000 entries 1
+    refund-from-funds step 1: create by 0 for 1 amount 200 expiry 1000000210: refused, and 1 block(s) came back carrying 400, want one carrying 200; the contract held 500 before and 300 after
+

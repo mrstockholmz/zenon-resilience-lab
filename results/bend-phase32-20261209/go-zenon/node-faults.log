@@ -1,0 +1,13 @@
+caught   overspend-accepted: the node accepts a send above the balance (vm/vm.go); TestLedgerModelMatchesNode fails, 32 scenarios differ
+caught   no-received-check: the node lets an account receive a send it has received (verifier/account_block.go); TestLedgerModelMatchesNode fails, 3 scenarios differ
+caught   no-recipient-rule: the node lets any account receive a send (verifier/account_block.go); TestLedgerModelMatchesNode fails, 30 scenarios differ
+caught   htlc-unlock-keeps-entry: the node pays an HTLC unlock and keeps the entry (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 19 scenarios differ
+caught   htlc-expired-unlock-succeeds: the node reports an expired HTLC unlock as accepted, without paying (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 10 scenarios differ
+caught   htlc-reclaim-before-expiry: the node lets the maker reclaim an HTLC before it expires (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 9 scenarios differ
+caught   htlc-reclaim-by-anyone: the node lets any account reclaim an expired HTLC (vm/embedded/implementation/htlc.go); TestEscrowModelMatchesHtlc fails, 3 scenarios differ
+caught   ptlc-unlock-keeps-entry: the node pays a PTLC unlock and keeps the entry (vm/embedded/implementation/ptlc.go); TestEscrowModelMatchesPtlc fails, 19 scenarios differ
+caught   stake-cancel-keeps-amount: the node pays a stake cancel and leaves the amount in the entry (vm/embedded/implementation/stake.go); TestEscrowModelMatchesStake fails, 7 scenarios differ
+caught   stake-cancel-twice-after-spork: the node accepts a second cancel of an already-revoked stake after DynamicPlasmaSpork (vm/embedded/implementation/stake.go); TestEscrowModelMatchesStakeAfterSpork fails, 7 scenarios differ
+caught   fusion-cancel-keeps-entry: the node pays a fusion cancel and keeps the entry (vm/embedded/implementation/plasma.go); TestEscrowModelMatchesFusion fails, 30 scenarios differ
+caught   refund-missing: the node keeps the amount of a call the contract refuses (vm/vm.go); TestEscrowModelMatchesHtlc fails, 31 scenarios differ
+caught   refund-doubled: the node gives back twice the amount of a call the contract refuses (vm/vm.go); TestEscrowModelMatchesHtlc fails, 31 scenarios differ

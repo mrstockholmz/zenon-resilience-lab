@@ -1,0 +1,27 @@
+shard 0: exhaustive: test=TestExhaustiveLedger shard=0/1 depth=2 steps=11 compared=132 names=b0bf7afaa58f863e929c54e4c40240d3eca1e3aaae4b7e7676a988e9c25ceb50 different=0
+shard 0: every sequence of up to 2 of 11 steps: 132 compared, 0 different
+shard 0: --- PASS: TestExhaustiveLedger (3.17s)
+shard 0: exhaustive: test=TestExhaustiveLedgerAfterSend shard=0/1 depth=2 steps=11 compared=132 names=68989bea5c3f54f08c98f00bc26933253344c6ffa20a0132a523758e28fdc44b different=0
+shard 0: after a send and a momentum, every sequence of up to 2 of 11 steps: 132 compared, 0 different
+shard 0: --- PASS: TestExhaustiveLedgerAfterSend (3.54s)
+shard 0: exhaustive: test=TestExhaustiveHtlc shard=0/1 depth=2 steps=9 compared=90 names=e75581959faee20808ee010f9371c18adce53c14298c3ae0c33f27c8915a77fa different=0
+shard 0: every sequence of up to 2 of 9 steps: 90 compared, 0 different
+shard 0: --- PASS: TestExhaustiveHtlc (7.03s)
+shard 0: exhaustive: test=TestExhaustivePtlc shard=0/1 depth=2 steps=9 compared=90 names=e75581959faee20808ee010f9371c18adce53c14298c3ae0c33f27c8915a77fa different=0
+shard 0: every sequence of up to 2 of 9 steps: 90 compared, 0 different
+shard 0: --- PASS: TestExhaustivePtlc (7.05s)
+shard 0: exhaustive: test=TestExhaustiveStake shard=0/1 depth=3 steps=6 compared=258 names=70a014badb404a9f786870ee8c5e5301cbf72ec24b3a715a207fc708f83370c4 different=0
+shard 0: every sequence of up to 3 of 6 steps: 258 compared, 0 different
+shard 0: --- PASS: TestExhaustiveStake (10.83s)
+shard 0: exhaustive: test=TestExhaustiveFusion shard=0/1 depth=3 steps=6 compared=258 names=70a014badb404a9f786870ee8c5e5301cbf72ec24b3a715a207fc708f83370c4 different=0
+shard 0: every sequence of up to 3 of 6 steps: 258 compared, 0 different
+shard 0: --- PASS: TestExhaustiveFusion (11.42s)
+shard 0: exit 0
+summary:
+TestExhaustiveLedger           every sequence of up to 2 of 11 steps:    132 of 132 compared, 0 different  PASS
+TestExhaustiveLedgerAfterSend  every sequence of up to 2 of 11 steps:    132 of 132 compared, 0 different  PASS
+TestExhaustiveHtlc             every sequence of up to 2 of 9 steps:     90 of 90 compared, 0 different  PASS
+TestExhaustivePtlc             every sequence of up to 2 of 9 steps:     90 of 90 compared, 0 different  PASS
+TestExhaustiveStake            every sequence of up to 3 of 6 steps:    258 of 258 compared, 0 different  PASS
+TestExhaustiveFusion           every sequence of up to 3 of 6 steps:    258 of 258 compared, 0 different  PASS
+exhaustive: checked 6 tests in 1 shards

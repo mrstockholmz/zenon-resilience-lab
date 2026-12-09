@@ -1,0 +1,1844 @@
+=== ledger/no-balance-check: a send above the balance is accepted
+  model :       None{}
+  mutant:       Some{0n}
+SOME PROOFS FAIL
+Error:
+- expected : amt
+- observed : h
+Context:
+- h   : Nat
+- amt : Nat
+- e   : {Cmp.is_le(Nat.cmp(amt, h)) == False{} : Bool}
+Location: take_go
+56 |     case False{}:
+57>|       {==}
+   |       ^^^^
+58 |     case True{}:
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check False
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/no-debit: a send leaves the sender's balance as it was
+  model :       Some{Nat.sub(h, amt)}
+  mutant:       Some{h}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(h, amt) == h : Nat}
+- observed : {Nat.add(Nat.sub(h, amt), amt) == h : Nat}
+Context:
+- h   : Nat
+- amt : Nat
+- e   : {Cmp.is_le(Nat.cmp(amt, h)) == True{} : Bool}
+Location: take_go
+58 |     case True{}:
+59>|       sub_add(h, amt, e)
+   |       ^^^^^^^^^^^^^^^^^^
+60 | 
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit False
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/no-received-check: a send can be received again by the same account
+  model :       Miss{}
+  mutant:       Hit{amount, Con{Send{id, to, amount, True{}, Con{acc, got}}, t}}
+SOME PROOFS FAIL
+Error:
+- expected : Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(Cmp.is_eq(Nat.cmp(to, acc)), L.Sends.mem(to, got)), amount)), amount)
+- observed : Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount))
+Context:
+- acc    : Nat
+- id     : Nat
+- to     : Nat
+- amount : Nat
+- got    : List<&2, Nat>
+- t      : List<&2, L.Send>
+- e      : {L.Sends.mem(acc, got) == True{} : Bool}
+- eq     : {to == acc : Nat}
+Location: recv_c3
+139 |     case True{}:
+140>|       {==}
+    |       ^^^^
+141 |     case False{}:
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check False
+no-received-mark False
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/no-received-mark: a receive leaves no mark
+  model :       Hit{amount, Con{Send{id, to, amount, True{}, Con{acc, got}}, t}}
+  mutant:       Hit{amount, Con{Send{id, to, amount, True{}, got}, t}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+- observed : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(Cmp.is_eq(Nat.cmp(to, acc)), L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+Context:
+- acc    : Nat
+- id     : Nat
+- to     : Nat
+- amount : Nat
+- got    : List<&2, Nat>
+- t      : List<&2, L.Send>
+- e      : {L.Sends.mem(acc, got) == False{} : Bool}
+- eq     : {to == acc : Nat}
+Location: recv_c3
+141 |     case False{}:
+142>|       %eq : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(Nat.is_eq(to, _), L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+143 |       %Equal.sym(Bool, Nat.is_eq(to, to), True{}, N.is_eq_same(to)) : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(_, L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check False
+no-received-mark False
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others False
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/no-recipient-rule: any account may receive a send
+  model :       Miss{}
+  mutant:       Sends.recv.c3(Sends.mem(acc, got), acc, id, to, amount, got, t)
+SOME PROOFS FAIL
+Error:
+- expected : pend_after(L.Sends.recv.c3(L.Sends.mem(acc, got), acc, id, to, amount, got, t), Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)))
+- observed : Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount))
+Context:
+- acc    : Nat
+- id     : Nat
+- to     : Nat
+- amount : Nat
+- got    : List<&2, Nat>
+- t      : List<&2, L.Send>
+- e      : {Cmp.is_eq(Nat.cmp(to, acc)) == False{} : Bool}
+Location: recv_c2
+151 |     case False{}:
+152>|       {==}
+    |       ^^^^
+153 |     case True{}:
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule False
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/double-credit: a receive credits twice the amount
+  model :       Accepted{State{Bal.credit(acc, bals, amount), Bal.credit(acc, heights, 1n), sends, next}}
+  mutant:       Accepted{State{Bal.credit(acc, bals, Nat.add(amount, amount)), Bal.credit(acc, heights, 1n), sends, next}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(L.Bal.sum(L.Bal.credit(acc, bals, Nat.add(amount, amount))), L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), ps) : Nat}
+- observed : {Nat.add(L.Bal.sum(L.Bal.credit(acc, bals, amount)), L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), ps) : Nat}
+Context:
+- amount  : Nat
+- sends   : List<&2, L.Send>
+- bals    : List<&2, Nat>
+- heights : List<&2, Nat>
+- next    : Nat
+- acc     : Nat
+- ps      : Nat
+- e       : {Nat.add(L.Sends.pending(sends), amount) == ps : Nat}
+Location: rcv_take
+223 |     case L.Hit{amount, sends}:
+224>|       %e : {Nat.add(L.Bal.sum(L.Bal.credit(acc, bals, amount)), L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), _) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+225 |       %Equal.sym(Nat, L.Bal.sum(L.Bal.credit(acc, bals, amount)), Nat.add(L.Bal.sum(bals), amount), credit_sum(acc, bals, amount)) : {Nat.add(_, L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), Nat.add(L.Sends.pending(sends), amount)) : Nat}
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit False
+credit-wrong-account False
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/credit-wrong-account: a receive credits another account than the receiver
+  model :       Accepted{State{Bal.credit(acc, bals, amount), Bal.credit(acc, heights, 1n), sends, next}}
+  mutant:       Accepted{State{Bal.credit(1n+acc, bals, amount), Bal.credit(acc, heights, 1n), sends, next}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(L.Bal.sum(L.Bal.credit(1n+acc, bals, amount)), L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), ps) : Nat}
+- observed : {Nat.add(L.Bal.sum(L.Bal.credit(acc, bals, amount)), L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), ps) : Nat}
+Context:
+- amount  : Nat
+- sends   : List<&2, L.Send>
+- bals    : List<&2, Nat>
+- heights : List<&2, Nat>
+- next    : Nat
+- acc     : Nat
+- ps      : Nat
+- e       : {Nat.add(L.Sends.pending(sends), amount) == ps : Nat}
+Location: rcv_take
+223 |     case L.Hit{amount, sends}:
+224>|       %e : {Nat.add(L.Bal.sum(L.Bal.credit(acc, bals, amount)), L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), _) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+225 |       %Equal.sym(Nat, L.Bal.sum(L.Bal.credit(acc, bals, amount)), Nat.add(L.Bal.sum(bals), amount), credit_sum(acc, bals, amount)) : {Nat.add(_, L.Sends.pending(sends)) == Nat.add(L.Bal.sum(bals), Nat.add(L.Sends.pending(sends), amount)) : Nat}
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit False
+credit-wrong-account False
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/debit-wrong-account: a send is taken from the addressee, not from the sender
+  model :       Step.snd.pay(Bal.debit(from, bals, amount), heights, sends, next, from, to, amount)
+  mutant:       Step.snd.pay(Bal.debit(to, bals, amount), heights, sends, next, from, to, amount)
+SOME PROOFS FAIL
+Error:
+- expected : {total_of(L.Step.snd.pay(L.Bal.debit(to, bals, amount), heights, sends, next, from, to, amount), Nat.add(L.Bal.sum(bals), L.Sends.pending(sends))) == Nat.add(L.Bal.sum(bals), L.Sends.pending(sends)) : Nat}
+- observed : {total_of(L.Step.snd.pay(L.Bal.debit(from, bals, amount), heights, sends, next, from, to, amount), Nat.add(L.Bal.sum(bals), L.Sends.pending(sends))) == Nat.add(L.Bal.sum(bals), L.Sends.pending(sends)) : Nat}
+Context:
+- bals    : List<&2, Nat>
+- heights : List<&2, Nat>
+- sends   : List<&2, L.Send>
+- next    : Nat
+- from    : Nat
+- to      : Nat
+- amount  : Nat
+Location: snd
+216 |     case True{}:
+217>|       snd_pay(L.Bal.debit(from, bals, amount), heights, sends, next, from, to, amount, L.Bal.sum(bals), debit_exact(from, bals, amount))
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+218 | 
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account False
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/send-to-wrong-account: a send is recorded as addressed to its sender
+  model :       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, to, amount, False{}, Nil{}}, sends}, 1n+next}}
+  mutant:       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, from, amount, False{}, Nil{}}, sends}, 1n+next}}
+SOME PROOFS FAIL
+Error:
+- expected : 20n
+- observed : 15n
+Location: Laws.without_recipient_rule_value_appears
+284 | def Laws.without_recipient_rule_value_appears():
+285>|   {==}
+    |   ^^^^
+286 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account False
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded False
+
+=== ledger/receive-unconfirmed: a send no momentum has confirmed can be received
+  model :       Miss{}
+  mutant:       Sends.recv.c2(Bool.or(Bool.not(strict), Nat.is_eq(to, acc)), acc, id, to, amount, got, t)
+SOME PROOFS FAIL
+Error:
+- expected : pend_after(L.Sends.recv.c2(Cmp.is_eq(Nat.cmp(to, acc)), acc, id, to, amount, got, t), Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)))
+- observed : Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount))
+Context:
+- acc    : Nat
+- id     : Nat
+- to     : Nat
+- amount : Nat
+- got    : List<&2, Nat>
+- t      : List<&2, L.Send>
+Location: recv_c1
+158 |     case False{}:
+159>|       {==}
+    |       ^^^^
+160 |     case True{}:
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed False
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/receive-confirms-others: a receive also confirms every older send
+  model :       Hit{amount, Con{Send{id, to, amount, True{}, Con{acc, got}}, t}}
+  mutant:       Hit{amount, Con{Send{id, to, amount, True{}, Con{acc, got}}, Sends.confirm(t)}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(Nat.add(L.Sends.pending(L.Sends.confirm(t)), L.Sends.open.go(Bool.or(Cmp.is_eq(Nat.cmp(to, acc)), L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+- observed : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(Cmp.is_eq(Nat.cmp(to, acc)), L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+Context:
+- acc    : Nat
+- id     : Nat
+- to     : Nat
+- amount : Nat
+- got    : List<&2, Nat>
+- t      : List<&2, L.Send>
+- e      : {L.Sends.mem(acc, got) == False{} : Bool}
+- eq     : {to == acc : Nat}
+Location: recv_c3
+141 |     case False{}:
+142>|       %eq : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(Nat.is_eq(to, _), L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+143 |       %Equal.sym(Bool, Nat.is_eq(to, to), True{}, N.is_eq_same(to)) : {Nat.add(Nat.add(L.Sends.pending(t), L.Sends.open.go(Bool.or(_, L.Sends.mem(to, got)), amount)), amount) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others False
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/momentum-redirects: a momentum moves each send to the next account
+  model :       Send{id, to, amount, True{}, got}
+  mutant:       Send{id, 1n+to, amount, True{}, got}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(L.Sends.pending(L.Sends.confirm(t)), L.Sends.open.go(L.Sends.mem(1n+to, got), amount)) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+- observed : {Nat.add(L.Sends.pending(L.Sends.confirm(t)), L.Sends.open.go(L.Sends.mem(to, got), amount)) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+Context:
+- id     : Nat
+- to     : Nat
+- amount : Nat
+- conf   : Bool
+- got    : List<&2, Nat>
+- t      : List<&2, L.Send>
+Location: confirm_pending
+122 |     case Con{L.Send{id, to, amount, conf, got}, t}:
+123>|       %Equal.sym(Nat, L.Sends.pending(L.Sends.confirm(t)), L.Sends.pending(t), confirm_pending(t)) : {Nat.add(_, L.Sends.open.go(L.Sends.mem(to, got), amount)) == Nat.add(L.Sends.pending(t), L.Sends.open.go(L.Sends.mem(to, got), amount)) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+124 |       {==}
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects False
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/send-keeps-number: a send does not move the count of sends on, so the next one gets its number
+  model :       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, to, amount, False{}, Nil{}}, sends}, 1n+next}}
+  mutant:       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, to, amount, False{}, Nil{}}, sends}, next}}
+SOME PROOFS FAIL
+Error:
+- expected : next
+- observed : 1n+next
+Context:
+- bs      : List<&2, Nat>
+- heights : List<&2, Nat>
+- sends   : List<&2, L.Send>
+- next    : Nat
+- from    : Nat
+- to      : Nat
+- amount  : Nat
+Location: snd_n_pay
+829 |     case Some{bs}:
+830>|       {==}
+    |       ^^^^
+831 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number False
+no-height-check True
+height-not-raised True
+send-not-recorded True
+
+=== ledger/no-height-check: a send is accepted at any height
+  model :       Step.snd(Nat.is_eq(height, 1n+Bal.get(from, heights)), bals, heights, sends, next, from, to, amount)
+  mutant:       Step.snd(True{}, bals, heights, sends, next, from, to, amount)
+SOME PROOFS FAIL
+Error:
+- expected : {total_of(L.Step.snd.pay(L.Bal.debit(from, bals, amount), heights, sends, next, from, to, amount), Nat.add(L.Bal.sum(bals), L.Sends.pending(sends))) == Nat.add(L.Bal.sum(bals), L.Sends.pending(sends)) : Nat}
+- observed : {total_of(L.Step.snd(Cmp.is_eq(Nat.cmp(height, 1n+L.Bal.get(from, heights))), bals, heights, sends, next, from, to, amount), Nat.add(L.Bal.sum(bals), L.Sends.pending(sends))) == Nat.add(L.Bal.sum(bals), L.Sends.pending(sends)) : Nat}
+Context:
+- bals    : List<&2, Nat>
+- heights : List<&2, Nat>
+- sends   : List<&2, L.Send>
+- next    : Nat
+- from    : Nat
+- height  : Nat
+- to      : Nat
+- amount  : Nat
+Location: step_exact
+244 |     case L.State{bals, heights, sends, next} L.Snd{from, height, to, amount}:
+245>|       snd(Nat.is_eq(height, 1n+L.Bal.get(from, heights)), bals, heights, sends, next, from, to, amount)
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+246 |     case L.State{bals, heights, sends, next} L.Rcv{acc, height, id}:
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check False
+height-not-raised True
+send-not-recorded True
+
+=== ledger/height-not-raised: a send leaves its account's height as it was
+  model :       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, to, amount, False{}, Nil{}}, sends}, 1n+next}}
+  mutant:       Accepted{State{bals, heights, Con{Send{next, to, amount, False{}, Nil{}}, sends}, 1n+next}}
+SOME PROOFS FAIL
+Error:
+- expected : heights
+- observed : L.Bal.credit(from, heights, 1n)
+Context:
+- bs      : List<&2, Nat>
+- heights : List<&2, Nat>
+- sends   : List<&2, L.Send>
+- next    : Nat
+- from    : Nat
+- to      : Nat
+- amount  : Nat
+Location: snd_h_pay
+795 |     case Some{bs}:
+796>|       {==}
+    |       ^^^^
+797 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised False
+send-not-recorded True
+
+=== ledger/send-not-recorded: a send records twice its amount in transit
+  model :       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, to, amount, False{}, Nil{}}, sends}, 1n+next}}
+  mutant:       Accepted{State{bals, Bal.credit(from, heights, 1n), Con{Send{next, to, Nat.add(amount, amount), False{}, Nil{}}, sends}, 1n+next}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(L.Bal.sum(bals), Nat.add(L.Sends.pending(sends), Nat.add(amount, amount))) == Nat.add(sb, L.Sends.pending(sends)) : Nat}
+- observed : {Nat.add(L.Bal.sum(bals), Nat.add(L.Sends.pending(sends), amount)) == Nat.add(sb, L.Sends.pending(sends)) : Nat}
+Context:
+- bals    : List<&2, Nat>
+- heights : List<&2, Nat>
+- sends   : List<&2, L.Send>
+- next    : Nat
+- from    : Nat
+- to      : Nat
+- amount  : Nat
+- sb      : Nat
+- e       : {Nat.add(L.Bal.sum(bals), amount) == sb : Nat}
+Location: snd_pay
+207 |     case Some{bals}:
+208>|       %e : {Nat.add(L.Bal.sum(bals), Nat.add(L.Sends.pending(sends), amount)) == Nat.add(_, L.Sends.pending(sends)) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+209 |       %N.add_swap(L.Bal.sum(bals), L.Sends.pending(sends), amount) : {Nat.add(L.Bal.sum(bals), Nat.add(L.Sends.pending(sends), amount)) == _ : Nat}
+witness output on the model:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account True
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded True
+witness output with the mutant:
+no-balance-check True
+no-debit True
+no-received-check True
+no-received-mark True
+no-recipient-rule True
+double-credit True
+credit-wrong-account True
+debit-wrong-account True
+send-to-wrong-account False
+receive-unconfirmed True
+receive-confirms-others True
+momentum-redirects True
+send-keeps-number True
+no-height-check True
+height-not-raised True
+send-not-recorded False
+
+=== escrow/unlock-keeps-entry: an unlock pays and leaves the entry in place
+  model :       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_unlock(key, now, expiry), payee, amount, t), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.unlock(t, want, key, now)))
+  mutant:       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_unlock(key, now, expiry), payee, amount, Con{Entry{id, maker, payee, amount, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.unlock(t, want, key, now)))
+SOME PROOFS FAIL
+Error:
+- expected : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), payee, amount, E.Entry{id, maker, payee, amount, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.unlock(t, want, key, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+- observed : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), payee, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.unlock(t, want, key, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- key    : Bool
+- now    : Nat
+Location: unlock_exact
+57 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+58>|       pick_exact(Nat.is_eq(id, want), E.Entries.here(E.Entries.may_unlock(key, now, expiry), payee, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.unlock(t, want, key, now)), Nat.add(E.Entries.held(t), amount), here_exact(E.Entries.may_unlock(key, now, expiry), payee, amount, t), skip_exact(E.Entries.unlock(t, want, key, now), id, maker, payee, amount, expiry, E.Entries.held(t), unlock_exact(t, want, key, now)))
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+59 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry False
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled False
+entry-doubled True
+payout-drops-another False
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/reclaim-keeps-entry: a reclaim pays and leaves the entry in place
+  model :       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_reclaim(from, maker, now, expiry), maker, amount, t), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.reclaim(t, want, from, now)))
+  mutant:       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_reclaim(from, maker, now, expiry), maker, amount, Con{Entry{id, maker, payee, amount, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.reclaim(t, want, from, now)))
+SOME PROOFS FAIL
+Error:
+- expected : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(Cmp.is_eq(Nat.cmp(from, maker)), Cmp.is_ge(Nat.cmp(now, expiry))), maker, amount, E.Entry{id, maker, payee, amount, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.reclaim(t, want, from, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+- observed : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(Cmp.is_eq(Nat.cmp(from, maker)), Cmp.is_ge(Nat.cmp(now, expiry))), maker, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.reclaim(t, want, from, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- from   : Nat
+- now    : Nat
+Location: reclaim_exact
+72 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+73>|       pick_exact(Nat.is_eq(id, want), E.Entries.here(E.Entries.may_reclaim(from, maker, now, expiry), maker, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.reclaim(t, want, from, now)), Nat.add(E.Entries.held(t), amount), here_exact(E.Entries.may_reclaim(from, maker, now, expiry), maker, amount, t), skip_exact(E.Entries.reclaim(t, want, from, now), id, maker, payee, amount, expiry, E.Entries.held(t), reclaim_exact(t, want, from, now)))
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+74 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry False
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/claim-keeps-entry: a PTLC unlock pays and leaves the entry in place
+  model :       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_claim(key, now, expiry), to, amount, t), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.claim(t, want, key, to, now)))
+  mutant:       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_claim(key, now, expiry), to, amount, Con{Entry{id, maker, payee, amount, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.claim(t, want, key, to, now)))
+SOME PROOFS FAIL
+Error:
+- expected : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), to, amount, E.Entry{id, maker, payee, amount, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.claim(t, want, key, to, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+- observed : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), to, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.claim(t, want, key, to, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- key    : Bool
+- to     : Nat
+- now    : Nat
+Location: claim_exact
+88 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+89>|       pick_exact(Nat.is_eq(id, want), E.Entries.here(E.Entries.may_claim(key, now, expiry), to, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.claim(t, want, key, to, now)), Nat.add(E.Entries.held(t), amount), here_exact(E.Entries.may_claim(key, now, expiry), to, amount, t), skip_exact(E.Entries.claim(t, want, key, to, now), id, maker, payee, amount, expiry, E.Entries.held(t), claim_exact(t, want, key, to, now)))
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+90 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry False
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/cancel-keeps-amount: a stake cancel pays and leaves the amount in the entry
+  model :       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_reclaim(from, maker, now, expiry), maker, amount, Con{Entry{id, maker, payee, 0n, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.cancel(t, want, from, now)))
+  mutant:       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_reclaim(from, maker, now, expiry), maker, amount, Con{Entry{id, maker, payee, amount, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.cancel(t, want, from, now)))
+SOME PROOFS FAIL
+Error:
+- expected : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(Cmp.is_eq(Nat.cmp(from, maker)), Cmp.is_ge(Nat.cmp(now, expiry))), maker, amount, E.Entry{id, maker, payee, amount, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.cancel(t, want, from, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+- observed : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(Cmp.is_eq(Nat.cmp(from, maker)), Cmp.is_ge(Nat.cmp(now, expiry))), maker, amount, E.Entry{id, maker, payee, 0n, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.cancel(t, want, from, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- from   : Nat
+- now    : Nat
+Location: cancel_exact
+111 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+112>|       pick_exact(Nat.is_eq(id, want), E.Entries.here(E.Entries.may_reclaim(from, maker, now, expiry), maker, amount, Con{E.Entry{id, maker, payee, 0n, expiry}, t}), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.cancel(t, want, from, now)), Nat.add(E.Entries.held(t), amount), cancel_here(E.Entries.may_reclaim(from, maker, now, expiry), id, maker, payee, amount, expiry, t), skip_exact(E.Entries.cancel(t, want, from, now), id, maker, payee, amount, expiry, E.Entries.held(t), cancel_exact(t, want, from, now)))
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+113 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount False
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused False
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/refund-doubled: a failed call gives back twice the amount
+  model :       Accepted{Vault{L.Bal.credit(from, bals, amount), entries, now, next}}
+  mutant:       Accepted{Vault{L.Bal.credit(from, bals, Nat.add(amount, amount)), entries, now, next}}
+SOME PROOFS FAIL
+Error:
+- expected : {E.Vault{L.Bal.credit(from, bs, Nat.add(amount, amount)), entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+- observed : {E.Vault{L.Bal.credit(from, bs, amount), entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+Context:
+- bs      : List<&2, Nat>
+- bals    : List<&2, Nat>
+- entries : List<&2, E.Entry>
+- now     : Nat
+- next    : Nat
+- from    : Nat
+- amount  : Nat
+- e       : {L.Bal.credit(from, bs, amount) == bals : List<&2, Nat>}
+Location: fail_same
+165 |     case Some{bs}:
+166>|       %Equal.sym(+List<Nat>, L.Bal.credit(from, bs, amount), bals, e) : {E.Vault{_, entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+167 |       {==}
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled False
+refund-missing False
+payout-from-another True
+claim-after-expiry True
+failed-call-refused False
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/refund-missing: a failed call keeps the amount
+  model :       Accepted{Vault{L.Bal.credit(from, bals, amount), entries, now, next}}
+  mutant:       Accepted{Vault{bals, entries, now, next}}
+SOME PROOFS FAIL
+Error:
+- expected : {E.Vault{bs, entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+- observed : {E.Vault{L.Bal.credit(from, bs, amount), entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+Context:
+- bs      : List<&2, Nat>
+- bals    : List<&2, Nat>
+- entries : List<&2, E.Entry>
+- now     : Nat
+- next    : Nat
+- from    : Nat
+- amount  : Nat
+- e       : {L.Bal.credit(from, bs, amount) == bals : List<&2, Nat>}
+Location: fail_same
+165 |     case Some{bs}:
+166>|       %Equal.sym(+List<Nat>, L.Bal.credit(from, bs, amount), bals, e) : {E.Vault{_, entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+167 |       {==}
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled False
+refund-missing False
+payout-from-another True
+claim-after-expiry True
+failed-call-refused False
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/payout-from-another: an unlock pays the amount of the entry and of the next one
+  model :       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_unlock(key, now, expiry), payee, amount, t), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.unlock(t, want, key, now)))
+  mutant:       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_unlock(key, now, expiry), payee, Nat.add(amount, Entries.held(t)), Nil{}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.unlock(t, want, key, now)))
+SOME PROOFS FAIL
+Error:
+- expected : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), payee, Nat.add(amount, E.Entries.held(t)), []), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.unlock(t, want, key, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+- observed : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), payee, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.unlock(t, want, key, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- key    : Bool
+- now    : Nat
+Location: unlock_exact
+57 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+58>|       pick_exact(Nat.is_eq(id, want), E.Entries.here(E.Entries.may_unlock(key, now, expiry), payee, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.unlock(t, want, key, now)), Nat.add(E.Entries.held(t), amount), here_exact(E.Entries.may_unlock(key, now, expiry), payee, amount, t), skip_exact(E.Entries.unlock(t, want, key, now), id, maker, payee, amount, expiry, E.Entries.held(t), unlock_exact(t, want, key, now)))
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+59 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another False
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/claim-after-expiry: a PTLC unlock pays after the expiry
+  model :   Bool.and(key, Nat.is_lt(now, expiry))
+  mutant:   key
+SOME PROOFS FAIL
+Error:
+- expected : {Bool.or(Cmp.is_lt(Nat.cmp(now, expiry)), Laws.nothing_paid(E.Entries.here(key, to, amount, t))) == True{} : Bool}
+- observed : {Bool.or(Cmp.is_lt(Nat.cmp(now, expiry)), Laws.nothing_paid(E.Entries.here(Bool.and(key, Cmp.is_lt(Nat.cmp(now, expiry))), to, amount, t))) == True{} : Bool}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- key    : Bool
+- to     : Nat
+- now    : Nat
+Location: Laws.claim_only_in_time
+591 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+592>|       gone_pick(Nat.is_eq(id, want), Nat.is_lt(now, expiry), Laws.in_time(t, want, now), E.Entries.here(E.Entries.may_claim(key, now, expiry), to, amount, t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.claim(t, want, key, to, now)), gone_second(key, Nat.is_lt(now, expiry), to, amount, t), gone_skip(Laws.in_time(t, want, now), E.Entry{id, maker, payee, amount, expiry}, E.Entries.claim(t, want, key, to, now), Laws.claim_only_in_time(t, want, key, to, now)))
+    |                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+593 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry False
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/failed-call-refused: a failed call the balance covers is refused instead of refunded
+  model :       Accepted{Vault{L.Bal.credit(from, bals, amount), entries, now, next}}
+  mutant:       Refused{}
+SOME PROOFS FAIL
+Error:
+- expected : {E.Vault{bals, entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+- observed : {E.Vault{L.Bal.credit(from, bs, amount), entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+Context:
+- bs      : List<&2, Nat>
+- bals    : List<&2, Nat>
+- entries : List<&2, E.Entry>
+- now     : Nat
+- next    : Nat
+- from    : Nat
+- amount  : Nat
+- e       : {L.Bal.credit(from, bs, amount) == bals : List<&2, Nat>}
+Location: fail_same
+165 |     case Some{bs}:
+166>|       %Equal.sym(+List<Nat>, L.Bal.credit(from, bs, amount), bals, e) : {E.Vault{_, entries, now, next} == E.Vault{bals, entries, now, next} : E.Vault}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+167 |       {==}
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused False
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/second-cancel-refused: a cancel of a cancelled stake is refused
+  model :       Entries.pick(Nat.is_eq(id, want), Entries.here(Entries.may_reclaim(from, maker, now, expiry), maker, amount, Con{Entry{id, maker, payee, 0n, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.cancel(t, want, from, now)))
+  mutant:       Entries.pick(Nat.is_eq(id, want), Entries.here(Bool.and(Entries.may_reclaim(from, maker, now, expiry), Nat.is_gt(amount, 0n)), maker, amount, Con{Entry{id, maker, payee, 0n, expiry}, t}), Entries.skip(Entry{id, maker, payee, amount, expiry}, Entries.cancel(t, want, from, now)))
+SOME PROOFS FAIL
+Error:
+- expected : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(Bool.and(Cmp.is_eq(Nat.cmp(from, maker)), Cmp.is_ge(Nat.cmp(now, expiry))), Cmp.is_gt(Nat.cmp(amount, 0n))), maker, amount, E.Entry{id, maker, payee, 0n, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.cancel(t, want, from, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+- observed : {found_after(E.Entries.pick(Cmp.is_eq(Nat.cmp(id, want)), E.Entries.here(Bool.and(Cmp.is_eq(Nat.cmp(from, maker)), Cmp.is_ge(Nat.cmp(now, expiry))), maker, amount, E.Entry{id, maker, payee, 0n, expiry} <> t), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.cancel(t, want, from, now))), Nat.add(E.Entries.held(t), amount)) == Nat.add(E.Entries.held(t), amount) : Nat}
+Context:
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- t      : List<&2, E.Entry>
+- want   : Nat
+- from   : Nat
+- now    : Nat
+Location: cancel_exact
+111 |     case Con{E.Entry{id, maker, payee, amount, expiry}, t}:
+112>|       pick_exact(Nat.is_eq(id, want), E.Entries.here(E.Entries.may_reclaim(from, maker, now, expiry), maker, amount, Con{E.Entry{id, maker, payee, 0n, expiry}, t}), E.Entries.skip(E.Entry{id, maker, payee, amount, expiry}, E.Entries.cancel(t, want, from, now)), Nat.add(E.Entries.held(t), amount), cancel_here(E.Entries.may_reclaim(from, maker, now, expiry), id, maker, payee, amount, expiry, t), skip_exact(E.Entries.cancel(t, want, from, now), id, maker, payee, amount, expiry, E.Entries.held(t), cancel_exact(t, want, from, now)))
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+113 | 
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused False
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/payout-doubled: a payout credits twice the entry's amount
+  model :       Accepted{Vault{L.Bal.credit(to, bals, amount), entries, now, next}}
+  mutant:       Accepted{Vault{L.Bal.credit(to, bals, Nat.add(amount, amount)), entries, now, next}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(L.Bal.sum(L.Bal.credit(to, bals, Nat.add(amount, amount))), E.Entries.held(es)) == Nat.add(L.Bal.sum(bals), h) : Nat}
+- observed : {Nat.add(L.Bal.sum(L.Bal.credit(to, bals, amount)), E.Entries.held(es)) == Nat.add(L.Bal.sum(bals), h) : Nat}
+Context:
+- to     : Nat
+- amount : Nat
+- es     : List<&2, E.Entry>
+- bals   : List<&2, Nat>
+- now    : Nat
+- next   : Nat
+- h      : Nat
+- e      : {Nat.add(E.Entries.held(es), amount) == h : Nat}
+Location: pay_exact
+193 |     case E.Paid{to, amount, es}:
+194>|       %e : {Nat.add(L.Bal.sum(L.Bal.credit(to, bals, amount)), E.Entries.held(es)) == Nat.add(L.Bal.sum(bals), _) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+195 |       %Equal.sym(Nat, L.Bal.sum(L.Bal.credit(to, bals, amount)), Nat.add(L.Bal.sum(bals), amount), LP.credit_sum(to, bals, amount)) : {Nat.add(_, E.Entries.held(es)) == Nat.add(L.Bal.sum(bals), Nat.add(E.Entries.held(es), amount)) : Nat}
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused False
+payout-doubled False
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/entry-doubled: a create records twice the amount it took
+  model :       Accepted{Vault{bals, Con{Entry{next, from, payee, amount, expiry}, entries}, now, 1n+next}}
+  mutant:       Accepted{Vault{bals, Con{Entry{next, from, payee, Nat.add(amount, amount), expiry}, entries}, now, 1n+next}}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(L.Bal.sum(bals), Nat.add(E.Entries.held(entries), Nat.add(amount, amount))) == Nat.add(sb, E.Entries.held(entries)) : Nat}
+- observed : {Nat.add(L.Bal.sum(bals), Nat.add(E.Entries.held(entries), amount)) == Nat.add(sb, E.Entries.held(entries)) : Nat}
+Context:
+- bals    : List<&2, Nat>
+- entries : List<&2, E.Entry>
+- now     : Nat
+- next    : Nat
+- from    : Nat
+- payee   : Nat
+- amount  : Nat
+- expiry  : Nat
+- sb      : Nat
+- e       : {Nat.add(L.Bal.sum(bals), amount) == sb : Nat}
+Location: create_pay
+203 |     case Some{bals}:
+204>|       %e : {Nat.add(L.Bal.sum(bals), Nat.add(E.Entries.held(entries), amount)) == Nat.add(_, E.Entries.held(entries)) : Nat}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+205 |       %N.add_swap(L.Bal.sum(bals), E.Entries.held(entries), amount) : {Nat.add(L.Bal.sum(bals), Nat.add(E.Entries.held(entries), amount)) == _ : Nat}
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused False
+payout-doubled False
+entry-doubled False
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/payout-drops-another: paying one entry removes another one as well
+  model :       Paid{to, amount, Con{e, entries}}
+  mutant:       Paid{to, amount, entries}
+SOME PROOFS FAIL
+Error:
+- expected : {Nat.add(E.Entries.held(es), paid) == Nat.add(ht, amount) : Nat}
+- observed : {Nat.add(Nat.add(E.Entries.held(es), amount), paid) == Nat.add(ht, amount) : Nat}
+Context:
+- to     : Nat
+- paid   : Nat
+- es     : List<&2, E.Entry>
+- id     : Nat
+- maker  : Nat
+- payee  : Nat
+- amount : Nat
+- expiry : Nat
+- ht     : Nat
+- e      : {Nat.add(E.Entries.held(es), paid) == ht : Nat}
+Location: skip_exact
+34 |     case E.Paid{to, paid, es}:
+35>|       %e : {Nat.add(Nat.add(E.Entries.held(es), amount), paid) == Nat.add(_, amount) : Nat}
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+36 |       N.add_swap(E.Entries.held(es), amount, paid)
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another False
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/reclaim-before-expiry: the maker can reclaim before the expiry
+  model :   Bool.and(Nat.is_eq(from, maker), Nat.is_ge(now, expiry))
+  mutant:   Nat.is_eq(from, maker)
+SOME PROOFS FAIL
+Error:
+- expected : E.Vault{[10n, 0n, 0n], [], 120n, 1n}
+- observed : E.Vault{[4n, 6n, 0n], [], 120n, 1n}
+Location: Laws.unlock_pays_once
+321 | def Laws.unlock_pays_once():
+322>|   {==}
+    |   ^^^^
+323 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry False
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/reclaim-by-anyone: any account can reclaim after the expiry
+  model :   Bool.and(Nat.is_eq(from, maker), Nat.is_ge(now, expiry))
+  mutant:   Nat.is_ge(now, expiry)
+SOME PROOFS FAIL
+Error:
+- expected : E.Vault{[10n, 0n, 0n], [], 120n, 1n}
+- observed : E.Vault{[4n, 0n, 0n], [E.Entry{0n, 0n, 1n, 6n, 120n}], 120n, 1n}
+Location: Laws.only_the_maker_reclaims
+331 | def Laws.only_the_maker_reclaims():
+332>|   {==}
+    |   ^^^^
+333 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone False
+unlock-without-preimage True
+unlock-after-expiry True
+
+=== escrow/unlock-without-preimage: an unlock with the wrong preimage pays
+  model :   Bool.and(key, Nat.is_lt(now, expiry))
+  mutant:   Nat.is_lt(now, expiry)
+SOME PROOFS FAIL
+Error:
+- expected : E.Vault{[4n, 6n, 0n], [], 120n, 1n}
+- observed : E.Vault{[10n, 0n, 0n], [], 120n, 1n}
+Location: Laws.wrong_preimage_pays_nothing
+328 | def Laws.wrong_preimage_pays_nothing():
+329>|   {==}
+    |   ^^^^
+330 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage False
+unlock-after-expiry True
+
+=== escrow/unlock-after-expiry: an unlock after the expiry pays
+  model :   Bool.and(key, Nat.is_lt(now, expiry))
+  mutant:   key
+SOME PROOFS FAIL
+Error:
+- expected : E.Vault{[4n, 6n, 0n], [], 120n, 1n}
+- observed : E.Vault{[10n, 0n, 0n], [], 120n, 1n}
+Location: Laws.reclaim_pays_once
+324 | def Laws.reclaim_pays_once():
+325>|   {==}
+    |   ^^^^
+326 | 
+Note: the left side of the equality is the expected, the right side is the observed.
+witness output on the model:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry True
+witness output with the mutant:
+unlock-keeps-entry True
+reclaim-keeps-entry True
+claim-keeps-entry True
+cancel-keeps-amount True
+refund-doubled True
+refund-missing True
+payout-from-another True
+claim-after-expiry True
+failed-call-refused True
+second-cancel-refused True
+payout-doubled True
+entry-doubled True
+payout-drops-another True
+reclaim-before-expiry True
+reclaim-by-anyone True
+unlock-without-preimage True
+unlock-after-expiry False
+
